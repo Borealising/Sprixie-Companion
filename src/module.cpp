@@ -39,6 +39,33 @@ string tally(int a, int b) { return num(a) + " / " + num(b); }
 struct Model {
   int page = 0, w = 0, c = 0, offset = 0, focus = -1, current = -1;
   array<int, 2> live{9, 9};
+  int pin = -1;
+  bool revealed = false;
+  // Follow the first outstanding objective until the user selects a specific
+  // one.
+  int slots() const {
+    if (page != 6 || current < 0)
+      return 0;
+    auto &t = courses[current];
+    return min(5, t.count - (target() - t.first) / 5 * 5);
+  }
+  int target() const {
+    if (current < 0)
+      return -1;
+    auto &t = courses[current];
+    if (pin >= t.first && pin < t.first + t.count)
+      return pin;
+    for (int j = 0; j < t.count; j++)
+      if (!got(t.first + j))
+        return t.first + j;
+    return t.first + t.count - 1;
+  }
+  void follow(int previous) {
+    if (previous != current) {
+      pin = -1;
+      revealed = false;
+    }
+  }
   bool inStage = false;
   bool linked = false;
   array<bool, N> manual{}, found{};
@@ -68,13 +95,40 @@ struct Model {
     if (i < 0 || i > 15)
       return false;
     if (op == "tab" && i < 4) {
+      page = i == 3 ? 6 : i == 2 ? 5 : i;
       if (i == 3) {
-        if (current >= 0)
-          select(current);
-        else
-          page = 6;
+        pin = -1;
+        revealed = false;
+      }
+    } else if (page == 6 && op == "gear") {
+      page = 5;
+    } else if (page == 6 && op == "list") {
+      if (current < 0)
+        page = 0;
+      else {
+        int k = target();
+        select(current);
+        offset = (k - courses[c].first) / 5 * 5;
+      }
+    } else if (page == 6 && current >= 0) {
+      auto &t = courses[current];
+      int k = target(), start = (k - t.first) / 5 * 5;
+      if (op == "pick" && i < 5 && start + i < t.count) {
+        pin = t.first + start + i;
+        revealed = true;
+      } else if (op == "reveal") {
+        revealed = !revealed;
+        pin = revealed ? k : -1;
+      } else if (op == "slide" && i < 2 && t.count > 5) {
+        int n = (t.count + 4) / 5;
+        pin = t.first + 5 * ((start / 5 + (i ? 1 : n - 1)) % n);
+        revealed = false;
       } else
-        page = i == 2 ? 5 : i;
+        return false;
+    } else if (page == 4 && op == "step" && i < 2) {
+      auto &t = courses[c];
+      focus = t.first + (focus - t.first + (i ? 1 : t.count - 1)) % t.count;
+      offset = (focus - t.first) / 5 * 5;
     } else if (page == 0 && op == "world" && i < 12) {
       w = i;
       page = 2;
@@ -219,7 +273,7 @@ struct Canvas {
     for (int side : {-1, 1})
       box(x + side * r / 5 - 3, y - r / 4, 6, r / 2, 3, ink);
   }
-  void heading(int x, string label, int limit) {
+  void heading(int x, string label, int limit, int mid = 77) {
     vector<pair<int, int>> bounds;
     int width = 0;
     for (unsigned char ch : label) {
@@ -229,7 +283,7 @@ struct Canvas {
         continue;
       }
       if (ch >= 128 || art.display[ch].empty()) {
-        text(x, 77, label, 64, white, limit, false);
+        text(x, mid, label, 64, white, limit, false);
         return;
       }
       int l = 97, r = 0;
@@ -239,7 +293,7 @@ struct Canvas {
           r = max(r, j % 97 + 1);
         }
       if (r <= l) {
-        text(x, 77, label, 64, white, limit, false);
+        text(x, mid, label, 64, white, limit, false);
         return;
       }
       bounds.emplace_back(l, r);
@@ -255,7 +309,7 @@ struct Canvas {
           for (int j = 0; j < 123 * scale; j++)
             for (int k = 0; k < (r - l) * scale; k++) {
               auto alpha = tile[int(j / scale) * 97 + l + int(k / scale)];
-              mix(round(at) + k, 76 - 65 * scale + j + pass * 5,
+              mix(round(at) + k, mid - 1 - 65 * scale + j + pass * 5,
                   rgba(pass ? 0x942023 : white), alpha);
             }
       at += (r - l + 6) * scale;
@@ -303,212 +357,356 @@ struct Canvas {
       y += px;
     }
   }
+  // The rail represents checklist order, independent of level geometry.
+  void dashboard(const Model &m, int stars, int stamps) {
+    const Course *t = m.current < 0 ? nullptr : &courses[m.current];
+    int k = m.target(), w = t ? t->world : 0;
+    constexpr Color tones[] = {0x08765a, 0xad551e, 0x216599, 0x12695f,
+                               0x2d689e, 0x594797, 0x9e2d21, 0x682466,
+                               0x403f91, 0x9b394b, 0x95512f, 0x78316d};
+    constexpr Color cream = 0xfffae9;
+    for (int y = 0; y < 560; y++)
+      for (int x = 0; x < W; x++) {
+        int b = scenery[(y / 2) * 620 + x / 2];
+        a[y * W + x] = rgba(0x082137);
+        mix(x, y, rgba(tones[w]), b);
+        if (b > 150)
+          mix(x, y, rgba(0xacfcff), (b - 150) * 2);
+        mix(x, y, rgba(0x06172d), max(0, 148 - y / 2));
+      }
+    for (int x = 0; x < W; x++) {
+      int y = 470 + int(12 * sin(x * .009));
+      box(x, y, 1, H - y, 0, cream);
+    }
+    text(58, 62, t ? string("WORLD  ") + worlds[w] : "SPRIXIE KINGDOM", 43,
+         gold, 490, false);
+    // The heading renderer is also used by the other pages.
+    heading(54, t ? t->name : "World map", 800, 151);
+    box(903, 63, 286, 93, 46, gold);
+    text(1046, 109, t ? "Checklist  >" : "Worlds  >", 44, ink, 256);
+    if (t) {
+      int total = m.count(t->first, t->count), start = (k - t->first) / 5 * 5;
+      int n = m.slots();
+      text(60, 217, tally(total, t->count) + " collected", 36, white, 500,
+           false);
+      if (t->count > 5) {
+        text(1098, 218, tally(start / 5 + 1, (t->count + 4) / 5), 35, white);
+        for (int i : {0, 1}) {
+          dot(60 + i * 1120, 334, 42, white);
+          text(60 + i * 1120, 333, i ? ">" : "<", 64, ink);
+        }
+      }
+      int x0 = 620 - (n - 1) * 102;
+      box(x0, 324, (n - 1) * 204, 20, 10, 0x678291);
+      for (int j = 0; j < n; j++) {
+        int x = x0 + 204 * j, idx = t->first + start + j;
+        bool got = m.got(idx);
+        if (j && got && m.got(idx - 1))
+          box(x - 204 + (idx - 1 == k ? 82 : 68), 327, 72, 14, 0, 0x72ee88);
+        if (idx == k)
+          dot(x, 334, 82, gold);
+        dot(x, 334, 68, got ? 0x3dbd61 : white);
+        dot(x, 334, 58, got ? 0xe0ffce : 0xdfe9ef);
+        icon(x, 334, 46, idx - t->first < t->stars ? 0 : 1);
+        if (got) {
+          dot(x + 46, 378, 25, green);
+          checkmark(x + 46, 378, 3);
+        } else {
+          dot(x + 47, 377, 23, ink);
+          text(x + 47, 376, "?", 32, white);
+        }
+      }
+      box(39, 458, 1162, 239, 49, 0xeee5c8);
+      box(39, 450, 1162, 239, 49, white);
+      text(620, 502, notes[k].name, 51, tones[w], 1010);
+      if (m.revealed)
+        wrap(notes[k].hint, 595, 40, 1060);
+      else {
+        text(620, 572,
+             total == t->count ? "All collected!"
+             : m.got(k)        ? "Collected"
+                               : "Still to find",
+             41, ink);
+        text(620, 635, "Tap to reveal the hint", 35, blue);
+      }
+    } else {
+      for (int i : {0, 1}) {
+        int x = 315 + i * 610;
+        box(x - 263, 251, 526, 149, 57, white);
+        icon(x - 163, 326, 60, i);
+        text(x + 55, 326, i ? tally(stamps, 85) : tally(stars, 380), 66, ink,
+             330);
+      }
+      text(620, 552,
+           m.linked ? "Ready for the next course" : "Waiting for 3D World", 57,
+           ink);
+      text(620, 628, "Stay on Live to follow your course automatically.", 40,
+           blue, 1090);
+    }
+    for (int i : {0, 1}) {
+      int x = 43 + 589 * i, id = m.live[i];
+      box(x, 730, 563, 175, 43, 0xeee6ce);
+      dot(x + 90, 817, 69, white);
+      if (id >= 1 && id <= 7 && !art.items[id].empty())
+        sprite(art.items[id], x + 90, 817, 115);
+      else if (i == 0 && !art.face.empty())
+        sprite(art.face, x + 90, 817, 104);
+      else
+        text(x + 90, 817,
+             id == 12  ? "-"
+             : id == 9 ? "?"
+                       : string(1, gear[id][0]),
+             62, blue);
+      text(x + 178, 780, i ? "RESERVE" : "CURRENT", 32, 0x695d47, 309, false);
+      text(x + 178, 846, id == 9 ? "Waiting" : gear[id], 51, ink, 310, false);
+      text(x + 516, 818, ">", 60, ink);
+    }
+  }
+  void checkmark(int x, int y, int r) {
+    for (int i = 0; i <= 9; i++)
+      dot(x - 11 + i, y + i - 2, r, white);
+    for (int i = 0; i <= 16; i++)
+      dot(x - 2 + i, y + 7 - i, r, white);
+  }
   void paint(const Model &m, const Host *host = nullptr) {
     art.init(host);
     auto &c = courses[m.c];
     int p = m.page;
     bool lake = p == 1 || ((p == 3 || p == 4) && m.w >= 12);
-    uLongf bytes = a.size() * 4;
-    uncompress((Bytef *)a.data(), &bytes,
-               lake     ? bg1
-               : p == 0 ? bg0
-                        : bg2,
-               lake     ? sizeof bg1
-               : p == 0 ? sizeof bg0
-                        : sizeof bg2);
-    int stars = 0, stamps = 0, shines = 0;
+    int stars = 0, stamps = 0, shines = 0, starMax = 0, stampMax = 0;
     for (auto &t : courses) {
+      if (p == 2 && t.world != m.w)
+        continue;
+      starMax += t.stars;
+      stampMax += t.stamps;
       stars += m.count(t.first, t.stars);
       stamps += m.count(t.first + t.stars, t.stamps);
       if (t.world >= 12)
         shines += m.count(t.first, t.count);
     }
-    if (!art.paper.empty()) {
-      for (int y = 0; y < H; y++)
-        for (int x = 0; x < W; x++) {
-          int shade = art.paper[y * 1920 + x + 340] & 255;
-          mix(x, y, rgba(lake ? 0x352466 : 0x0a6788),
-              (255 - shade) * (p == 0 ? 45 : 75) / 100);
-        }
-    }
-    Color head = lake ? 0x572baa : red;
-    box(0, 0, W, 135, 0, head);
-    for (int x = 0; x < W; x += 22) {
-      for (int j = 0; j < 11; j++)
-        box(x + j, 135 + j, 22 - 2 * j, 1, 0, head);
-      box(x, 0, 11, 11, 0, lake ? 0x6c3cc4 : 0xee3622);
-      box(x + 11, 11, 11, 11, 0, lake ? 0x6c3cc4 : 0xee3622);
-    }
-    if (p >= 2 && p <= 4) {
-      box(39, 32, 110, 86, 37, white);
-      text(94, 76, "<", 77, ink);
-    }
-    string title = p == 0   ? "Sprixie Kingdom"
-                   : p == 1 ? "Lake Lapcat"
-                   : p == 2 ? string("World ") + worlds[m.w]
-                   : p == 5 ? "Power-ups"
-                   : p == 6 ? "Now playing"
-                            : c.name;
-    heading(p >= 2 && p <= 4 ? 173 : 58, title,
-            p == 0   ? 585
-            : p == 2 ? 471
-            : p == 1 ? 772
-                     : 790);
-    if (p == 0 || p == 2) {
-      card(672, 36, 275, 74, white);
-      icon(718, 75, 35, 0);
-      text(842, 75, tally(stars, 380), 44, ink, 178);
-      card(964, 36, 225, 74, white);
-      icon(1006, 74, 33, 1);
-      text(1115, 75, tally(stamps, 85), 43, ink, 136);
-    }
-    if (p == 1) {
-      card(875, 36, 307, 74, white);
-      icon(922, 75, 35, 2);
-      text(1058, 75, tally(shines, 100), 46, ink);
-    }
-    if (p == 3 || p == 4)
-      text(1098, 77, tally(m.count(c.first, c.count), c.count), 46, gold, 173);
-    if (p == 0)
-      for (int i = 0; i < 12; i++) {
-        int x = 170 + 300 * (i / 4 == 1 ? 3 - i % 4 : i % 4),
-            y = 297 + i / 4 * 245 + (i % 2 ? -20 : 15);
-        int n = 0, b = 0;
-        for (auto &t : courses)
-          if (t.world == i) {
-            n += m.count(t.first, t.count);
-            b += t.count;
+    if (p == 6)
+      dashboard(m, stars, stamps);
+    else {
+      uLongf bytes = a.size() * 4;
+      uncompress((Bytef *)a.data(), &bytes,
+                 lake     ? bg1
+                 : p == 0 ? bg0
+                          : bg2,
+                 lake     ? sizeof bg1
+                 : p == 0 ? sizeof bg0
+                          : sizeof bg2);
+      if (!art.paper.empty()) {
+        for (int y = 0; y < H; y++)
+          for (int x = 0; x < W; x++) {
+            int shade = art.paper[y * 1920 + x + 340] & 255;
+            mix(x, y, rgba(lake ? 0x352466 : 0x0a6788),
+                (255 - shade) * (p == 0 ? 45 : 75) / 100);
           }
-        if (i < 6 && !art.digits[i + 1].empty()) {
-          dot(x, y - 47, 54, white);
-          dot(x, y - 47, 49, red);
-          glyph(art.digits[i + 1], x, y - 47, 90, white, 0x982219);
-        } else if (i >= 6 && !art.paw.empty()) {
-          dot(x, y - 47, 52, 0xed5630);
-          if (i == 8)
-            icon(x, y - 47, 45, 0);
-          else
-            sprite(i == 9    ? art.items[1]
-                   : i == 10 ? art.items[3]
-                   : i == 11 ? art.flag
-                             : art.paw,
-                   x, y - 47, 88);
-        }
-        card(x - 118, y + 8, 236, 86, n == b ? gold : white, 41);
-        text(x, y + 39, i < 6 ? string("World ") + worlds[i] : worlds[i], 42,
-             ink, 212);
-        box(x - 82, y + 68, 164, 12, 6, 0xdce6ed);
-        box(x - 82, y + 68, n * 164 / b, 12, 6, green);
       }
-    if (p == 1) {
-      int i = 0;
-      for (auto &t : courses)
-        if (t.world >= 12) {
-          int x = 172 + i % 4 * 298, y = 253 + i / 4 * 193;
-          card(x - 138, y - 83, 276, 170, i >= 12 ? 0xffefbc : white);
-          text(x, y - 41, t.name, 36, ink, 251);
-          icon(x - 71, y + 27, 38, 2);
-          text(x + 38, y + 25, tally(m.count(t.first, t.count), t.count), 45,
+      Color head = lake ? 0x572baa : red;
+      box(0, 0, W, 135, 0, head);
+      for (int x = 0; x < W; x += 22) {
+        for (int j = 0; j < 11; j++)
+          box(x + j, 135 + j, 22 - 2 * j, 1, 0, head);
+        box(x, 0, 11, 11, 0, lake ? 0x6c3cc4 : 0xee3622);
+        box(x + 11, 11, 11, 11, 0, lake ? 0x6c3cc4 : 0xee3622);
+      }
+      if (p >= 2 && p <= 4) {
+        box(39, 32, 110, 86, 37, white);
+        text(94, 76, "<", 77, ink);
+      }
+      string title = p == 0   ? "Sprixie Kingdom"
+                     : p == 1 ? "Lake Lapcat"
+                     : p == 2 ? string("World ") + worlds[m.w]
+                     : p == 5 ? "Power-ups"
+
+                              : c.name;
+      heading(p >= 2 && p <= 4 ? 173 : 58, title,
+              p == 0   ? 585
+              : p == 2 ? 471
+              : p == 1 ? 772
+                       : 790);
+      if (p == 0 || p == 2) {
+        card(672, 36, 275, 74, white);
+        icon(718, 75, 35, 0);
+        text(842, 75, tally(stars, starMax), 44, ink, 178);
+        card(964, 36, 225, 74, white);
+        icon(1006, 74, 33, 1);
+        text(1115, 75, tally(stamps, stampMax), 43, ink, 136);
+      }
+      if (p == 1) {
+        card(875, 36, 307, 74, white);
+        icon(922, 75, 35, 2);
+        text(1058, 75, tally(shines, 100), 46, ink);
+      }
+      if (p == 3 || p == 4)
+        text(1098, 77, tally(m.count(c.first, c.count), c.count), 46, gold,
+             173);
+      if (p == 0)
+        for (int i = 0; i < 12; i++) {
+          int x = 170 + 300 * (i / 4 == 1 ? 3 - i % 4 : i % 4),
+              y = 297 + i / 4 * 245 + (i % 2 ? -20 : 15);
+          int n = 0, b = 0;
+          for (auto &t : courses)
+            if (t.world == i) {
+              n += m.count(t.first, t.count);
+              b += t.count;
+            }
+          if (i < 6 && !art.digits[i + 1].empty()) {
+            dot(x, y - 47, 54, white);
+            dot(x, y - 47, 49, red);
+            glyph(art.digits[i + 1], x, y - 47, 90, white, 0x982219);
+          } else if (i >= 6 && !art.paw.empty()) {
+            dot(x, y - 47, 52, 0xed5630);
+            if (i == 8)
+              icon(x, y - 47, 45, 0);
+            else
+              sprite(i == 9    ? art.items[1]
+                     : i == 10 ? art.items[3]
+                     : i == 11 ? art.flag
+                               : art.paw,
+                     x, y - 47, 88);
+          }
+          card(x - 118, y + 8, 236, 86, n == b ? gold : white, 41);
+          text(x, y + 39, i < 6 ? string("World ") + worlds[i] : worlds[i], 42,
+               ink, 212);
+          box(x - 82, y + 68, 164, 12, 6, 0xdce6ed);
+          box(x - 82, y + 68, n * 164 / b, 12, 6, green);
+        }
+      if (p == 1) {
+        int i = 0;
+        for (auto &t : courses)
+          if (t.world >= 12) {
+            int x = 172 + i % 4 * 298, y = 253 + i / 4 * 193;
+            card(x - 138, y - 83, 276, 170, i >= 12 ? 0xffefbc : white);
+            text(x, y - 41, t.name, 36, ink, 251);
+            icon(x - 71, y + 27, 38, 2);
+            text(x + 38, y + 25, tally(m.count(t.first, t.count), t.count), 45,
+                 ink);
+            i++;
+          }
+      }
+      if (p == 2) {
+        int i = 0;
+        for (auto &t : courses)
+          if (t.world == m.w) {
+            int x = 35 + i % 2 * 595, y = 158 + i / 2 * 112,
+                n = m.count(t.first, t.count);
+            bool playing = m.current >= 0 && &t == &courses[m.current];
+            card(x, y, 575, 93,
+                 playing        ? gold
+                 : n == t.count ? 0xe0ffcb
+                                : white);
+            dot(x + 48, y + 46, 32,
+                n == t.count ? green
+                : playing    ? red
+                             : blue);
+            if (n == t.count)
+              checkmark(x + 48, y + 46, 4);
+            else
+              text(x + 48, y + 47, num(i + 1), 37, white);
+            text(x + 95, y + 30, t.name, 38, ink, 449, false);
+            if (t.count <= 6) {
+              for (int j = 0; j < t.count; j++) {
+                int xx = x + 112 + j * 42;
+                int kind = j < t.stars ? 0 : 1;
+                if (m.got(t.first + j))
+                  icon(xx, y + 68, 18, kind);
+                else {
+                  dot(xx, y + 68, 15, kind ? blue : green);
+                  dot(xx, y + 68, 11, white);
+                }
+              }
+            } else {
+              box(x + 95, y + 62, 258, 12, 6, 0xd1dbe3);
+              box(x + 95, y + 62, 258 * n / t.count, 12, 6, green);
+            }
+            text(x + 490, y + 68, tally(n, t.count), 30, ink, 128);
+            i++;
+          }
+      }
+      if (p == 3) {
+        for (int j = 0; j < 5; j++) {
+          int k = m.row(j);
+          if (k < 0)
+            break;
+          int y = 170 + 132 * j;
+          card(42, y, 1156, 114, m.got(k) ? 0xe2ffce : white);
+          dot(109, y + 56, 43, m.got(k) ? green : 0xc3d4e1);
+          if (!m.got(k))
+            dot(109, y + 56, 35, white);
+          else {
+            for (int l = 0; l < 16; l++)
+              dot(89 + l, y + 56 + l, 5, white);
+            for (int l = 0; l < 29; l++)
+              dot(104 + l, y + 71 - l, 5, white);
+          }
+          icon(220, y + 59, 43, lake ? 2 : k - c.first >= c.stars ? 1 : 0);
+          text(299, y + 58, notes[k].name, 49, ink, 653, false);
+          text(1080, y + 57, m.found[k] ? "Live  >" : "Hint  >", 38,
+               m.found[k] ? green : blue, 180);
+        }
+        if (c.count > 5) {
+          for (int i = 0; i < 2; i++) {
+            card(74 + i * 785, 848, 308, 81, gold);
+            text(228 + i * 785, 889, i ? "Next  >" : "<  Prev", 41, ink);
+          }
+          text(620, 889, tally(m.offset / 5 + 1, (c.count + 4) / 5), 47, ink);
+        } else {
+          card(152, 848, 936, 81);
+          text(620, 889, "Tap a circle to mark it or a name for a hint", 39,
                ink);
-          i++;
         }
-    }
-    if (p == 2) {
-      int i = 0;
-      for (auto &t : courses)
-        if (t.world == m.w) {
-          int x = 35 + i % 2 * 595, y = 158 + i / 2 * 112,
-              n = m.count(t.first, t.count);
-          card(x, y, 575, 93, n == t.count ? 0xcdf9be : white);
-          dot(x + 48, y + 46, 32, n == t.count ? green : blue);
-          text(x + 48, y + 47, num(i + 1), 37, white);
-          text(x + 93, y + 47, t.name, 40, ink, 348, false);
-          text(x + 506, y + 48, tally(n, t.count), 34, green, 108);
-          i++;
-        }
-    }
-    if (p == 3) {
-      for (int j = 0; j < 5; j++) {
-        int k = m.row(j);
-        if (k < 0)
-          break;
-        int y = 170 + 132 * j;
-        card(42, y, 1156, 114, m.got(k) ? 0xe2ffce : white);
-        dot(109, y + 56, 43, m.got(k) ? green : 0xc3d4e1);
-        if (!m.got(k))
-          dot(109, y + 56, 35, white);
-        else {
-          for (int l = 0; l < 16; l++)
-            dot(89 + l, y + 56 + l, 5, white);
-          for (int l = 0; l < 29; l++)
-            dot(104 + l, y + 71 - l, 5, white);
-        }
-        icon(220, y + 59, 43, lake ? 2 : k - c.first >= c.stars ? 1 : 0);
-        text(299, y + 58, notes[k].name, 49, ink, 653, false);
-        text(1080, y + 57, m.found[k] ? "Live  >" : "Hint  >", 38,
-             m.found[k] ? green : blue, 180);
       }
-      if (c.count > 5) {
+      if (p == 4) {
+        card(60, 210, 1120, 600);
+        icon(620, 298, 66, lake ? 2 : m.focus - c.first >= c.stars ? 1 : 0);
+        text(620, 416, notes[m.focus].name, 60, blue, 970);
+        wrap(notes[m.focus].hint, 598, 46, 957);
+        if (c.count > 1) {
+          for (int i : {0, 1}) {
+            card(45 + 815 * i, 831, 335, 91, gold, 44);
+            text(212 + 815 * i, 875, i ? "Next  >" : "<  Previous", 42, ink);
+          }
+          card(453, 831, 334, 91, white, 44);
+          text(620, 875, tally(m.focus - c.first + 1, c.count), 43, ink);
+        }
+      }
+      if (p == 5) {
         for (int i = 0; i < 2; i++) {
-          card(74 + i * 785, 848, 308, 81, gold);
-          text(228 + i * 785, 889, i ? "Next  >" : "<  Prev", 41, ink);
+          int x = 325 + 590 * i, id = m.live[i];
+          bool ready = i && m.usable();
+          Color accent = i ? red : blue;
+          card(x - 275, 205, 550, 678, white, 65);
+          box(x - 249, 231, 498, 110, 53, accent);
+          text(x, 285, i ? "Reserve" : "Current", 63, white);
+          dot(x, 510, 153, i ? 0xffedd9 : 0xd7f3ff);
+          dot(x, 510, 136, i ? 0xfff7e9 : 0xf1fbff);
+          if (id >= 1 && id <= 7 && !art.items[id].empty())
+            sprite(art.items[id], x, 508, 238);
+          else if (id == 0 && !art.face.empty())
+            sprite(art.face, x, 508, 201);
+          else
+            text(x, 510,
+                 id == 9    ? "?"
+                 : id == 12 ? "-"
+                            : gear[id],
+                 81, accent, 237);
+          text(x, 711, id == 9 ? "Waiting" : gear[id], 56, ink, 488);
+          if (ready) {
+            box(x - 206, 764, 412, 91, 45, red);
+            if (!art.up.empty())
+              sprite(art.up, x - 143, 809, 66);
+            text(x + 25, 809, "Tap to use", 49, white, 280);
+          } else
+            text(x, 809,
+                 id == 9    ? "Enter a course"
+                 : !i       ? (m.inStage ? "Player 1" : "World map")
+                 : id == 12 ? "No spare item"
+                            : "Use in a course",
+                 39, 0x697687);
         }
-        text(620, 889, tally(m.offset / 5 + 1, (c.count + 4) / 5), 47, ink);
-      } else {
-        card(152, 848, 936, 81);
-        text(620, 889, "Tap a circle to mark it or a name for a hint", 39, ink);
       }
-    }
-    if (p == 4) {
-      card(60, 210, 1120, 600);
-      icon(620, 298, 66, lake ? 2 : m.focus - c.first >= c.stars ? 1 : 0);
-      text(620, 416, notes[m.focus].name, 60, blue, 970);
-      wrap(notes[m.focus].hint, 598, 46, 957);
-    }
-    if (p == 5) {
-      for (int i = 0; i < 2; i++) {
-        int x = 325 + 590 * i, id = m.live[i];
-        bool ready = i && m.usable();
-        Color accent = i ? red : blue;
-        card(x - 275, 205, 550, 678, white, 65);
-        box(x - 249, 231, 498, 110, 53, accent);
-        text(x, 285, i ? "Reserve" : "Current", 63, white);
-        dot(x, 510, 153, i ? 0xffedd9 : 0xd7f3ff);
-        dot(x, 510, 136, i ? 0xfff7e9 : 0xf1fbff);
-        if (id >= 1 && id <= 7 && !art.items[id].empty())
-          sprite(art.items[id], x, 508, 238);
-        else if (id == 0 && !art.face.empty())
-          sprite(art.face, x, 508, 201);
-        else
-          text(x, 510,
-               id == 9    ? "?"
-               : id == 12 ? "-"
-                          : gear[id],
-               81, accent, 237);
-        text(x, 711, id == 9 ? "Waiting" : gear[id], 56, ink, 488);
-        if (ready) {
-          box(x - 206, 764, 412, 91, 45, red);
-          if (!art.up.empty())
-            sprite(art.up, x - 143, 809, 66);
-          text(x + 25, 809, "Tap to use", 49, white, 280);
-        } else
-          text(x, 809,
-               id == 9    ? "Enter a course"
-               : !i       ? (m.inStage ? "Player 1" : "World map")
-               : id == 12 ? "No spare item"
-                          : "Use in a course",
-               39, 0x697687);
-      }
-    }
-    if (p == 6) {
-      card(80, 263, 1080, 440);
-      icon(620, 350, 60, 0);
-      text(620, 457,
-           m.linked ? "Course records connected" : "Waiting for a course", 57,
-           ink);
-      wrap("Enter a 3D World course, then tap Live. You can browse both maps "
-           "at any time.",
-           592, 39, 900);
     }
     box(0, 953, W, 127, 0, white);
     int sel = p == 5 ? 2 : p == 6 ? 3 : lake ? 1 : 0;
@@ -568,6 +766,7 @@ void sample(void *p, const Host *h) {
     for (int i = 0; i < N; i++)
       s.m.manual[i] = h->get_i64(h->userdata, keys[i], 0) > 0;
   s.reader.sample(*h, s.m);
+  s.m.follow(old.current);
   s.dirty |= old.live != s.m.live || old.inStage != s.m.inStage ||
              old.manual != s.m.manual || old.found != s.m.found ||
              old.linked != s.m.linked || old.current != s.m.current;
@@ -582,6 +781,7 @@ void tick(void *p, const Host *h) {
     s.dirty = false;
   }
   h->begin_output(d);
+  h->publish_i64(d, "spr.slots", s.m.slots());
   h->publish_i64(d, "spr.use", s.m.usable());
   h->publish_text(d, "spr.frame", s.id);
   h->publish_i64(d, "spr.page", s.m.page);
@@ -684,7 +884,45 @@ int main() {
   m.inStage = true;
   m.act("tab", 0);
   assert(!m.usable());
+  m.act("tab", 3);
+  assert(m.slots() == 0 && m.target() == -1);
+  m.current = 0;
+  m.follow(-1);
+  m.found[1] = true;
+  assert(m.target() == 2);
+  save("live");
+  assert(m.act("pick", 0) && m.revealed && m.target() == 0);
+  m.current = -1;
+  m.follow(0);
+  assert(!m.revealed && m.pin == -1 && m.slots() == 0);
+  assert(!m.act("pick", 0));
+  m.current = 0;
+  m.follow(-1);
+  m.found[2] = true;
+  assert(m.target() == 3);
+  assert(m.act("gear", 0) && m.page == 5);
+  assert(m.act("tab", 3));
   for (int i = 0; i < int(size(courses)); i++) {
+    const auto &t = courses[i];
+    if (!t.code)
+      continue;
+    m.current = i;
+    m.manual.fill(false);
+    m.found.fill(false);
+    m.act("tab", 3);
+    assert(m.target() == t.first);
+    for (int j = 0; j < t.count; j++) {
+      if (j && j % 5 == 0)
+        assert(m.act("slide", 1));
+      assert(m.slots() == min(5, t.count - j / 5 * 5));
+      assert(m.act("pick", j % 5));
+      assert(m.target() == t.first + j && m.revealed);
+    }
+    assert(m.act("list", 0));
+    assert(m.row((t.count - 1) % 5) == t.first + t.count - 1);
+  }
+  for (int i = 0; i < int(size(courses)); i++) {
+    m.current = -1;
     m.select(i);
     auto &c = courses[i];
     for (int j = 0; j < c.count; j++) {
@@ -693,6 +931,10 @@ int main() {
       assert(m.row(j % 5) == j + c.first);
       assert(m.act("hint", j % 5));
       assert(m.focus == j + c.first);
+      assert(m.act("step", 1));
+      assert(m.focus == c.first + (j + 1) % c.count);
+      assert(m.act("step", 0));
+      assert(m.focus == c.first + j);
       assert(m.act("back", 0));
     }
   }

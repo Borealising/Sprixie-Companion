@@ -2,7 +2,15 @@
 
 A lower-screen touch companion for **Super Mario 3D World + Bowser’s Fury** on [Peanuts Native](https://github.com/igawa6/peanuts-native). Browse courses, check collectibles and drop your reserve item while the game stays on the top screen.
 
-[Download Sprixie 0.2.1 for Android arm64](https://github.com/Borealising/Sprixie-Companion/raw/refs/heads/main/downloads/010028600EBDA000-Sprixie-0.2.1.dsmod.zip)
+[Download Sprixie 0.3.0 for Android arm64](https://github.com/Borealising/Sprixie-Companion/raw/refs/heads/main/downloads/010028600EBDA000-Sprixie-0.3.0.dsmod.zip)
+
+## Live view
+
+Leave **Live** open when you enter a 3D World course. The world totals give way to a row of collectibles with a gold ring around the first missing one. The row shows checklist order, not your physical position in the course. The landscape behind it is drawn locally and tinted by world.
+
+- Tap a collectible for its hint. Tap the hint card to hide it and resume following missing items.
+- Arrow buttons move through groups of five. **Checklist** opens the matching page.
+- Tap the current or reserve panel to open **Items**. Only the Reserve panel on Items sends a game input.
 
 ## On AYN Thor
 
@@ -16,18 +24,20 @@ The companion reads the map texture, display lettering, power-ups and other icon
 | --- | --- |
 | ![Drawn world map](docs/screenshots/map.png) | ![Lake Lapcat checklist](docs/screenshots/lake.png) |
 
+<img src="docs/screenshots/live.png" alt="Live view with sample data and fallback artwork" width="420">
+
 ## Install
 
 1. Use the Switch game updated to **1.2.2** (010028600EBDA000) and a compatible Android arm64 Peanuts Native build with DSMod runtime 25 or later. The module checks the game build ID.
 2. Copy the intact .dsmod.zip to the device. Open **Settings → App → Companions → Import a file** and choose it.
 3. Review the native code warning. Only install packages you trust. Save and restart the game to load the companion.
 
-SHA-256 for 0.2.1 is `051871939f96da9584d12b6d715847d80d6ee033ed7f7f2d60b567d28f3f5a43`.
+SHA-256 for 0.3.0 is `6b538d29ee4c8aa482ee332343a9660d76b02d3996a6e08a7f0c939139ed91ad`.
 
 ## Touch controls
 
-- **Worlds** opens 12 worlds with course checklists for 380 Green Stars and 80 course stamps. World Crown includes the five character stamps.
-- **Live** jumps to the active 3D World course. Saved course records and detected in-course pickups contribute to the totals. Tap a name for a hint. Tap the circle to toggle a personal checkmark when the game hasn't confirmed a pickup.
+- **Worlds** opens 12 worlds with course checklists for 380 Green Stars and 80 course stamps. Each world shows its own totals and highlights the active course in gold. World Crown includes the five character stamps.
+- **Checklist** shows progress for the active 3D World course. Saved course records and detected in-course pickups contribute to the totals. Tap a name for a hint, then use Previous or Next to browse without going back. Tap the circle to toggle a personal checkmark when the game hasn't confirmed a pickup.
 - **Cat Shines** groups all 100 objectives by island or region. Cat Shines and character stamps are manual. Personal marks persist locally per title and can be shared across save slots. They never change game progress.
 - **Items** shows Player 1's current power-up and reserve. During active 3D World gameplay, tap the reserve panel to send D-pad Up, then catch the falling item. Unpause first. The game handles the drop. The companion never writes inventory or save data.
 
@@ -48,6 +58,6 @@ The build checks all 565 checklist entries and Reserve availability, writes fall
 
 ## Credits
 
-Design references include [Spira](https://github.com/Borealising/Spira-Companion) and the Mario companions in [Eden Duo Companions](https://github.com/igawa6/eden-duo-companions). Course names, objectives and hint research reference [Super Mario Wiki](https://www.mariowiki.com/Super_Mario_3D_World) and its [Lake Lapcat](https://www.mariowiki.com/Lake_Lapcat) and individual course pages.
+Design references include [Spira](https://github.com/Borealising/Spira-Companion) and the [Super Mario Bros. Wonder companion in Eden Duo](https://github.com/igawa6/eden-duo-companions#super-mario-bros-wonder). Course names, objectives and hint research reference [Super Mario Wiki](https://www.mariowiki.com/Super_Mario_3D_World) and its [Lake Lapcat](https://www.mariowiki.com/Lake_Lapcat) and individual course pages.
 
 Unofficial fan project. Game imagery in device screenshots belongs to its respective owners. Source code is distributed under GPL-3.0. Baloo 2 is bundled under the SIL Open Font License in fonts/OFL.txt.

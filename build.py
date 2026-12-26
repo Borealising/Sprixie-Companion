@@ -12,7 +12,7 @@ out.mkdir(exist_ok=True)
 title = "010028600EBDA000"
 bid = "635FE25C7CB69847F41B49F19CD9AA8942BF1B500000000000000000"
 bid = bid.ljust(64, "0")
-version = sys.argv[1] if len(sys.argv) > 1 else "0.2.1"
+version = sys.argv[1] if len(sys.argv) > 1 else "0.3.0"
 sdk = os.environ.get("DSMOD_HEADERS", "../sdk")
 courses = json.load(open("courses.json"))
 hints = json.load(open("hints.json"))
@@ -167,6 +167,30 @@ def art(fury):
 
 for i in range(3):
     blob("bg" + str(i), zlib.compress(art(i if i < 2 else None), 8))
+# A soft landscape behind the live course. Store a small grayscale depth map
+# and color it per world at runtime. No captured game frames are packaged.
+from PIL import ImageFilter
+
+scene = Image.new("L", (620, 280))
+d = ImageDraw.Draw(scene)
+for y in range(280):
+    d.line((0, y, 620, y), 70 + min(y, 170))
+for x, y in [(19, 90), (258, 53), (470, 92), (612, 40)]:
+    for dx, r in [(-46, 21), (-17, 37), (20, 28), (49, 16)]:
+        d.ellipse((x+dx-r, y-2*r, x+dx+r, y), 249)
+for layer in range(2):
+    for i in range(10):
+        x = 81*i - layer*38
+        y = int(105 + 46*layer + 52*sin(i*2.3+layer))
+        d.rounded_rectangle((x, y, x+96, 340), 48, 137-73*layer)
+        d.rounded_rectangle((x+14, y+19, x+27, y+55), 7, 182-81*layer)
+for x, y in [(56, 187), (504, 135), (587, 96)]:
+    for a,b,w,h in [(0,y+15,58,230),(-6,y,70,23)]:
+        d.rectangle((x+a,b,x+a+w,b+h), 25)
+        d.rectangle((x+a+5,b+3,x+a+15,b+h-3), 109)
+        d.rectangle((x+a+18,b+3,x+a+w-8,b+h-3), 55)
+blob("scenery", scene.filter(ImageFilter.GaussianBlur(4)).tobytes())
+
 flags = {}
 actions = {}
 widgets = [
@@ -212,6 +236,18 @@ for i in range(5):
     hit([180, 170 + 132 * i, 1020, 127], "hint", i, 3)
 for i in range(2):
     hit([75 + i * 785, 840, 310, 110], "turn", i, 3)
+# Match the centered row even on a partial last page.
+for count in range(1, 6):
+    for i in range(count):
+        hit([620 - 102 * count + i * 204, 237, 204, 193], "pick", i).update(
+            hide_bind="spr.slots", keep_min=count, keep_max=count
+        )
+for i in range(2):
+    hit([i * 1130, 244, 110, 177], "slide", i, 6)
+    hit([45 + i * 815, 812, 335, 116], "step", i, 4)
+hit([36, 455, 1168, 240], "reveal", 0, 6)
+hit([885, 35, 325, 152], "list", 0, 6)
+hit([35, 722, 1170, 199], "gear", 0, 6)
 hit([640, 205, 550, 678], "reserve", 0, 5).update(need_bind="spr.use")
 actions["reserve0"] = dict(kind="button", button="DUp", frames=6)
 
