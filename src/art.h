@@ -2,7 +2,7 @@
 // worker.
 using Pixels = std::vector<uint32_t>;
 struct Art {
-  Pixels display[128];
+  Pixels display[128], stage[66];
   Pixels items[13], stamp, paper, star, shine, paw, flag, digits[10], face, up;
   bool tried = false;
   static uint32_t word(const std::vector<uint8_t> &b, size_t i) {
@@ -120,7 +120,16 @@ struct Art {
             out[j * n + l] = pixel(x + l, 1023 - y - j);
       };
       if (sheet) {
-        if (fmt == 0xb06) {
+        if (fmt == 0x1d01 && base >= 4096 &&
+            word(b, base - 4096 + 60) == 0x7e02a18c) {
+          // MarioFont128 uses two 7 x 6 sheets of outlined map symbols.
+          for (int g : {2,  3,  5,  6,  7,  12, 13, 14, 15, 16, 17, 18, 19,
+                        20, 21, 22, 24, 25, 26, 27, 46, 47, 63, 64, 65}) {
+            if (g == 46)
+              at += 524288;
+            crop(stage[g], g % 7 * 141, g % 42 / 7 * 162 + 10, 141);
+          }
+        } else if (fmt == 0xb06) {
           crop(face, 0, 356, 164);
           at += 4194304;
           crop(shine, 46, 267, 61);

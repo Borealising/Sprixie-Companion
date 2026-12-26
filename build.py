@@ -12,11 +12,23 @@ out.mkdir(exist_ok=True)
 title = "010028600EBDA000"
 bid = "635FE25C7CB69847F41B49F19CD9AA8942BF1B500000000000000000"
 bid = bid.ljust(64, "0")
-version = sys.argv[1] if len(sys.argv) > 1 else "0.3.0"
+version = sys.argv[1] if len(sys.argv) > 1 else "0.3.1"
 sdk = os.environ.get("DSMOD_HEADERS", "../sdk")
 courses = json.load(open("courses.json"))
 hints = json.load(open("hints.json"))
-courses[11].append(["Character stamps", 0, 0, 5])
+# Stage markers are independent of save records and checklist positions.
+for world, last in zip(courses[:12], [5,5,7,5,7,7,7,7,9,7,12,0], strict=True):
+    marks = [c[4] for c in world]
+    assert len(set(marks)) == len(marks)
+    assert [int(x) for x in marks if x.isdecimal()] == list(range(1, last+1))
+    for name, _, _, _, mark in world:
+        if name.startswith("Captain Toad"):
+            assert mark == "Toad"
+        if name.startswith("Mystery House"):
+            assert mark == "Mystery"
+assert dict((c[0], c[4]) for c in courses[0])["Chargin' Chuck Blockade"] == "A"
+assert courses[0][3][0] == "Mount Beanpole" and courses[0][3][4] == "3"
+courses[11].append(["Character stamps", 0, 0, 5, ""])
 assert [sum(c[k] for w in courses for c in w) for k in [2, 3]] == [380, 85]
 assert sum(len(w[0][4]) for w in courses[12:]) == 100
 f = open(out / "data.h", "w")
@@ -276,7 +288,7 @@ for wi, w in enumerate(courses):
             )
         records.append(
             "{"
-            + ",".join(map(str, [wi, code, ns, nt, start, len(rows), quote(name)]))
+            + ",".join(map(str, [wi, code, ns, nt, start, len(rows), quote(name), quote(c[4] if wi < 12 else "")]))
             + "}"
         )
 assert len(notes) == 565

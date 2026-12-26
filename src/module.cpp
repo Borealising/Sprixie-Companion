@@ -16,7 +16,7 @@ using U = uint64_t;
 using Color = uint32_t;
 struct Course {
   int world, code, stars, stamps, first, count;
-  const char *name;
+  const char *name, *mark;
 };
 struct Note {
   const char *name;
@@ -357,6 +357,45 @@ struct Canvas {
       y += px;
     }
   }
+  void badge(const Course &course, int x, int y, Color bg) {
+    string mark = course.mark;
+    if (mark.empty()) {
+      icon(x, y, 31, 1);
+      return;
+    }
+    box(x - 73, y - 35, 146, 70, 29, bg);
+    if (art.stage[2].empty()) {
+      string world = worlds[course.world];
+      if (world.size() + mark.size() > 6) {
+        text(x, y - 14, world + "-", 28, white, 132);
+        text(x, y + 14, mark, 29, white, 132);
+      } else
+        text(x, y, world + "-" + mark, 38, white, 132);
+      return;
+    }
+    constexpr int worldGlyph[] = {13, 14, 15, 16, 17, 18, 7, 22, 2, 3, 5, 6};
+    int symbol = mark == "Toad"      ? 24
+                 : mark == "Castle"  ? 63
+                 : mark == "Train"   ? 64
+                 : mark == "Tank"    ? 65
+                 : mark == "Crown"   ? 6
+                 : mark == "Mystery" ? 47
+                 : mark == "Sprixie" ? 46
+                                     : 0;
+    auto draw = [&](int g, int dx, int size) {
+      glyph(art.stage[g], x + dx, y, size, 0x1b2c49, white);
+    };
+    bool two = !symbol && mark.size() == 2;
+    draw(worldGlyph[course.world], two ? -48 : -42, 49);
+    box(x + (two ? -33 : -13), y - 4, 24, 9, 4, white);
+    if (symbol)
+      draw(symbol, 42, 51);
+    else
+      for (int j = 0; j < int(mark.size()); j++) {
+        int code = mark[j] >= 'A' ? 25 + mark[j] - 'A' : 12 + mark[j] - '0';
+        draw(code, two ? 10 + 39 * j : 42, two ? 41 : 49);
+      }
+  }
   // The rail represents checklist order, independent of level geometry.
   void dashboard(const Model &m, int stars, int stamps) {
     const Course *t = m.current < 0 ? nullptr : &courses[m.current];
@@ -378,8 +417,11 @@ struct Canvas {
       int y = 470 + int(12 * sin(x * .009));
       box(x, y, 1, H - y, 0, cream);
     }
-    text(58, 62, t ? string("WORLD  ") + worlds[w] : "SPRIXIE KINGDOM", 43,
-         gold, 490, false);
+    if (t) {
+      text(58, 62, "WORLD", 43, gold, 169, false);
+      badge(*t, 304, 62, ink);
+    } else
+      text(58, 62, "SPRIXIE KINGDOM", 43, gold, 490, false);
     // The heading renderer is also used by the other pages.
     heading(54, t ? t->name : "World map", 800, 151);
     box(903, 63, 286, 93, 46, gold);
@@ -521,8 +563,15 @@ struct Canvas {
                      : p == 5 ? "Power-ups"
 
                               : c.name;
-      heading(p >= 2 && p <= 4 ? 173 : 58, title,
-              p == 0   ? 585
+      bool marked = (p == 3 || p == 4) && *c.mark;
+      if (marked)
+        badge(c, 245, 77, ink);
+      heading(marked             ? 340
+              : p >= 2 && p <= 4 ? 173
+                                 : 58,
+              title,
+              marked   ? 635
+              : p == 0 ? 585
               : p == 2 ? 471
               : p == 1 ? 772
                        : 790);
@@ -597,18 +646,14 @@ struct Canvas {
                  playing        ? gold
                  : n == t.count ? 0xe0ffcb
                                 : white);
-            dot(x + 48, y + 46, 32,
-                n == t.count ? green
-                : playing    ? red
-                             : blue);
-            if (n == t.count)
-              checkmark(x + 48, y + 46, 4);
-            else
-              text(x + 48, y + 47, num(i + 1), 37, white);
-            text(x + 95, y + 30, t.name, 38, ink, 449, false);
+            badge(t, x + 87, y + 46,
+                  n == t.count ? green
+                  : playing    ? red
+                               : blue);
+            text(x + 175, y + 30, t.name, 38, ink, 382, false);
             if (t.count <= 6) {
               for (int j = 0; j < t.count; j++) {
-                int xx = x + 112 + j * 42;
+                int xx = x + 192 + j * 42;
                 int kind = j < t.stars ? 0 : 1;
                 if (m.got(t.first + j))
                   icon(xx, y + 68, 18, kind);
@@ -618,8 +663,8 @@ struct Canvas {
                 }
               }
             } else {
-              box(x + 95, y + 62, 258, 12, 6, 0xd1dbe3);
-              box(x + 95, y + 62, 258 * n / t.count, 12, 6, green);
+              box(x + 175, y + 62, 244, 12, 6, 0xd1dbe3);
+              box(x + 175, y + 62, 244 * n / t.count, 12, 6, green);
             }
             text(x + 490, y + 68, tally(n, t.count), 30, ink, 128);
             i++;

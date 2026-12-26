@@ -2,7 +2,13 @@
 
 A lower-screen touch companion for **Super Mario 3D World + Bowser’s Fury** on [Peanuts Native](https://github.com/igawa6/peanuts-native). Browse courses, check collectibles and drop your reserve item while the game stays on the top screen.
 
-[Download Sprixie 0.3.0 for Android arm64](https://github.com/Borealising/Sprixie-Companion/raw/refs/heads/main/downloads/010028600EBDA000-Sprixie-0.3.0.dsmod.zip)
+[Download Sprixie 0.3.1 for Android arm64](https://github.com/Borealising/Sprixie-Companion/raw/refs/heads/main/downloads/010028600EBDA000-Sprixie-0.3.1.dsmod.zip)
+
+## Course badges
+
+Course badges follow the [game’s world list](https://www.mariowiki.com/Super_Mario_3D_World#Worlds). Chargin' Chuck Blockade is 1-A and Mount Beanpole is 1-3. Captain Toad, houses, trains, tanks, castles and Champion’s Road use symbols from the local game font or text when unavailable. Completion leaves the badge visible.
+
+<img src="docs/screenshots/world-1.png" alt="World 1 preview showing the 1-A blockade, 1-3 Mount Beanpole and the Captain Toad badge" width="560">
 
 ## Live view
 
@@ -32,7 +38,7 @@ The companion reads the map texture, display lettering, power-ups and other icon
 2. Copy the intact .dsmod.zip to the device. Open **Settings → App → Companions → Import a file** and choose it.
 3. Review the native code warning. Only install packages you trust. Save and restart the game to load the companion.
 
-SHA-256 for 0.3.0 is `6b538d29ee4c8aa482ee332343a9660d76b02d3996a6e08a7f0c939139ed91ad`.
+SHA-256 for 0.3.1 is `9f34cbeb248a52da86cc05197b9837056aaee698067f829cfe3cbd29e6cfc006`.
 
 ## Touch controls
 
