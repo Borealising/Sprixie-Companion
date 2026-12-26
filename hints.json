@@ -1,0 +1,827 @@
+{
+ "Super Bell Hill": [
+  "Take the high fork in the first clear pipe.",
+  "Catch the little rabbit circling the pond beyond the flag.",
+  "Catch the big rabbit up high. Run across the white bridge as Mega Mario and smash the stone floor.",
+  "Enter the green pipe near the checkpoint before going Mega."
+ ],
+ "Koopa Troopa Cave": [
+  "Jump onto the cloud ledges underground.",
+  "Scale the purple steps and beat both Koopas in the Mystery Box.",
+  "Break up the Goomba stack in the last room.",
+  "Jump above the long block by the clear pipe to reveal hidden steps. Take the pipe in the wall."
+ ],
+ "Mount Beanpole": [
+  "Climb the tree left of the starting point.",
+  "Hit the POW to open a pipe halfway up. Sweep the blue coins.",
+  "Climb above the summit to the cloud cannon and finish the sky run.",
+  "Wall jump in the narrow gap near the start."
+ ],
+ "Plessie's Plunging Falls": [
+  "Jump off the early ramp.",
+  "Steer left through the bright waterfall instead of following the bends.",
+  "Jump as Plessie leaves the last high drop.",
+  "Stay on the winding river and finish the zigzags. Return for the waterfall star on a second run."
+ ],
+ "Switch Scramble Circus": [
+  "Wall jump above the warp box before the flag.",
+  "Enter the box behind the Biddybuds and burn the crates in the left corner.",
+  "Clear the Magikoopa from the moving switch platform.",
+  "Climb the platform nearest the goal before the switches lower it."
+ ],
+ "Bowser's Highway Showdown": [
+  "Run the green ring and scoop up all eight coins.",
+  "Spin the cat wheel and scramble up the raised wall.",
+  "Knock down the stack of Goombas.",
+  "Kick a bomb into the cracked blocks under the cat wheel."
+ ],
+ "Captain Toad Goes Forth": [
+  "Look underneath the moving yellow platform.",
+  "Ride the lift across the gap uphill.",
+  "Walk behind the lift and enter the left tunnel.",
+  "Use the right tunnel and climb past the bugs.",
+  "Follow the thin ledge beyond the Biddybuds."
+ ],
+ "Conkdor Canyon": [
+  "Scale the tall wall at the start with a cat suit.",
+  "Leave the Conkdor alive. Bait its beak into the back right block.",
+  "Rescue Captain Toad from the last Conkdor.",
+  "Look before the last shifting platforms on the way to the flagpole."
+ ],
+ "Puffprod Peaks": [
+  "Wall jump on the left of the crystal wall before the flag.",
+  "Ride the fan platforms into the cloud cannon. Finish the sky route.",
+  "Look under the last of the three rising platforms for a propeller lift.",
+  "Raise the right platform of the first pair and go underneath."
+ ],
+ "Shadow-Play Alley": [
+  "Follow the first star-shaped shadow into the foreground.",
+  "Enter the box beyond the shadow section and use the floor switch to spot the star.",
+  "Slip behind the exit and topple the wooden monster scaring Captain Toad.",
+  "Claw through the floor beneath the big Piranha Plant in silhouette."
+ ],
+ "Really Rolling Hills": [
+  "Climb between the two clear pipes as a cat.",
+  "Break the crystal blocks underground. Enter the pipe and light every panel.",
+  "Drop into the gap between the last rolling wheels.",
+  "Bring Mario to the character switch near the start."
+ ],
+ "Double Cherry Pass": [
+  "Break the wooden crates in the opening area.",
+  "Place two copies on the paired switches after the Blocksteppers.",
+  "Bring four bodies to the lift by the goal or climb as a cat.",
+  "Leave a copy on the expanding block at the far left and hit it from below."
+ ],
+ "Bowser's Bullet Bill Brigade": [
+  "Look between the three fire-spitting plants on the first tanks.",
+  "Break the box on a small tank in the next convoy.",
+  "Keep a cannon box and shoot the wooden face at the end.",
+  "Break the crates guarding the metal gate."
+ ],
+ "Snowball Park": [
+  "Enter the hole behind the flying bugs.",
+  "Chase the rabbit beyond the flag.",
+  "Climb the tree before the final pipe and glide to the wall recess.",
+  "Follow the narrow icy path."
+ ],
+ "Chain-Link Charge": [
+  "Jump between the pair of gold rings.",
+  "Ride the fences to the far right and leap onto the cloud.",
+  "Spin the cat wheel past the pipe and climb quickly.",
+  "Climb the fence behind the clear pipe entrance."
+ ],
+ "Shifty Boo Mansion": [
+  "Slip behind the ghost portrait and enter the rotating challenge.",
+  "Walk around the left end of the library shelves.",
+  "Ride the sofa at the hall's end and check the false pipe.",
+  "Sit on the floating sofa just beyond the first star."
+ ],
+ "Pretty Plaza Panic": [
+  "Step backward onto the invisible cloud at spawn.",
+  "Catch the rabbit in the plaza.",
+  "Finish the cloud cannon route.",
+  "Use Peach on the switch left of the rabbit."
+ ],
+ "Pipeline Lagoon": [
+  "Swim up as the water rises at the end of the first dive.",
+  "Shoot the cracked wall with a cannon box and take the gold pipe.",
+  "Swim above the column of spiky fish.",
+  "Look for an upward tunnel near the checkpoint."
+ ],
+ "Mount Must Dash": [
+  "Run the lower fork of the road.",
+  "Enter the box behind the flying bugs and dash after the rabbit.",
+  "Glide or climb above the last warp box.",
+  "Bounce up the spring platforms."
+ ],
+ "Switchboard Falls": [
+  "Jump to the pipe beside three clocks. Steer as you fall.",
+  "Lean left under the waterfall and duck through the wall.",
+  "Ride the right diagonal rail up past the Fuzzler.",
+  "Ride left and drop to the lower switchboard."
+ ],
+ "The Bullet Bill Express": [
+  "Search the caboose edge right at the start.",
+  "Knock apart the Goomba tower.",
+  "Take the flatbed pipe to the other train and free Captain Toad from the crate.",
+  "Beat the Fire Bro inside the carriage."
+ ],
+ "Captain Toad Makes a Splash": [
+  "Walk around to the opposite bank.",
+  "Take the upward branch of the underwater pipe.",
+  "Go back in and follow the center branch.",
+  "Walk along the bottom of the pool.",
+  "Press the switch to lift the dock and cross the planks."
+ ],
+ "Ant Trooper Hill": [
+  "Climb the wall right outside the cave as a cat.",
+  "Take the pipe by the spikes beyond the flag and ride the ants.",
+  "Ride a large ant over the last spikes.",
+  "Inside the cave, climb along the ants' wall."
+ ],
+ "Piranha Creeper Creek": [
+  "Take the challenge before the flag and bounce on the four creepers.",
+  "Dive to the lowest point beyond the checkpoint.",
+  "Run the green ring near the end.",
+  "Bounce from a creeper into the coin-lined hidden gap."
+ ],
+ "Beep Block Skyway": [
+  "Go left by the Boomerang Bro at the fork.",
+  "Take the pipe by the clocks before the slide. Sweep the blue coins.",
+  "Bring two copies down the slide to the twin switches.",
+  "Bring four copies to the lift left of the flag or climb with a cat suit."
+ ],
+ "Big Bounce Byway": [
+  "Spring from a Hop-Chop into the wall recess.",
+  "Bounce up the mushroom steps by the flag.",
+  "Use a spring or a cat suit to climb the fence in the timed room.",
+  "Jump between the two spinning rings of winged bugs."
+ ],
+ "Spike's Lost City": [
+  "Light all the panels in the pipe challenge.",
+  "Climb the curved wall after the checkpoint.",
+  "Jump onto the swinging platform.",
+  "Follow the slanted stairs and circle behind the three Spikes."
+ ],
+ "Lava Rock Lair": [
+  "Set a stunned Brolder on one switch and stand on the other.",
+  "Inside the box after the lava pipe, put rocks on two switches and stand on the third.",
+  "Throw a Brolder off the edge at the floating star.",
+  "Climb the left wall after the pipe through the lava."
+ ],
+ "Sunshine Seaside": [
+  "Break the rightmost sandy Goomba.",
+  "Dive near the warp box and light the panels through the pipe.",
+  "Go far right into the cave and clear the bugs around Captain Toad.",
+  "Ride Plessie onto the wooden platform."
+ ],
+ "Tricky Trapeze Theater": [
+  "Look high at the start of the course.",
+  "Take the pipe right of the spinning platforms and gather the blue coins.",
+  "Run the green coin ring before the exit.",
+  "Bounce up the mushroom north of the spinning platforms."
+ ],
+ "Backstreet Bustle": [
+  "Pound the cracked tile immediately left of spawn.",
+  "Take three copies to the lift across the gap.",
+  "Use four copies on the left lift or climb with a bell.",
+  "Bring Toad to his character switch."
+ ],
+ "Sprawling Savanna": [
+  "Drop into the small opening near the clear pipes.",
+  "Chase the glowing rabbit on the mountain.",
+  "Finish the green coin loop near the end.",
+  "Follow the ants into the hole and take the box to the giant ant."
+ ],
+ "Bob-ombs Below": [
+  "Detonate the POW behind the purple wall before the pipe.",
+  "Catch the rabbit just past the checkpoint.",
+  "Take the cloud cannon and light the pixel portrait.",
+  "Bomb the cracked wall and search the passage."
+ ],
+ "Cakewalk Flip": [
+  "Flip the panels to blue and check the back left corner.",
+  "Take the guarded pipe and guide the ball to the switch.",
+  "Get every green coin in the loop.",
+  "Send a pair up the lift by the end or throw a boomerang."
+ ],
+ "Searchlight Sneak": [
+  "Bounce from a springboard to reach the high ledge.",
+  "Lure a missile to the cracked wall. Climb fast in the timed room.",
+  "Guide a cat missile into the stone enclosure.",
+  "Look on the lit blocks after the checkpoint."
+ ],
+ "King Ka-thunk's Castle": [
+  "Complete the green coin ring.",
+  "Jump through the moving frame beyond the flag.",
+  "Climb the wall on the right beside the warp box.",
+  "Scale the wall beside the turning frames."
+ ],
+ "Captain Toad Plays Peek-a-Boo": [
+  "Take the door at spawn and raise the crystal lift.",
+  "Descend the hill and enter the left door.",
+  "Raise the touch blocks beneath you.",
+  "Weave between ghosts atop the touch blocks.",
+  "Drop through the doughnut blocks beyond the ramp."
+ ],
+ "Clear Pipe Cruise": [
+  "Use a Super Star to clear the spiked balls in the pipe.",
+  "Choose the Fuzzy-filled branch before the flag.",
+  "Finish the sky challenge from the cloud cannon.",
+  "Walk along the top of the clear pipe beyond the flag."
+ ],
+ "Spooky Seasick Wreck": [
+  "Knock the Bullies overboard.",
+  "Drop below the ghost circle in the hold.",
+  "Cross the final tilting bridge.",
+  "Look among the ghosts inside the ship."
+ ],
+ "Hands-On Hall": [
+  "Open the two hidden walls and check behind the sliding doors.",
+  "Use a propeller box to descend into the outdoor gap.",
+  "Strike the gong in the side room. Enter the box and defeat Spike.",
+  "Follow the spiked rollers outside and fly over the middle roof."
+ ],
+ "Deep Jungle Drift": [
+  "Look beside the clear pipe as the raft moves.",
+  "Run the green coin loop after the flag.",
+  "Climb beside the last warp box with a bell.",
+  "Check the blue gate near the first star."
+ ],
+ "Ty-Foo Flurries": [
+  "Jump above the paired blocks near Ty-Foo to uncover a step.",
+  "Cross the spikes after the flag. Skate through the timed room.",
+  "Ride a gust across the pit.",
+  "Skate over the first spiked platform."
+ ],
+ "Bullet Bill Base": [
+  "Climb to the highest point of the opening stretch.",
+  "Enter the checkpoint box and race around the moving wall.",
+  "Climb the left vertical belt and ride the top belt right.",
+  "Jump onto the bricks near the goal."
+ ],
+ "Fuzzy Time Mine": [
+  "Look beneath the cloud just after the stamp.",
+  "Ride the seesaw during the sideways chase.",
+  "Check the recess behind the crushers.",
+  "Slip behind an early crusher."
+ ],
+ "Bowser's Bob-omb Brigade": [
+  "Bomb the large floor blocks to raise steps.",
+  "Bomb the stone block.",
+  "Pound the oversized block to build a tower.",
+  "Break the wall behind the boss pipe with a bomb."
+ ],
+ "Fort Fire Bros.": [
+  "Take the high branch of the H-shaped pipe.",
+  "Reveal hidden steps after the flag and guide the ball through the pipe challenge.",
+  "Run the green coin ring.",
+  "Pound the block within the spinning fire bars."
+ ],
+ "Switchblack Ruins": [
+  "Light all four torches in the round room.",
+  "Continue right after the checkpoint into a hidden room.",
+  "Reveal a hidden step behind the last pipe.",
+  "Leap to the far right platform in the lava room."
+ ],
+ "Red-Hot Run": [
+  "Take the right fork at the first split.",
+  "Sprint through all eight green coins.",
+  "Follow the middle lane and vault the rollers.",
+  "Keep left past the spiked rollers and jump the gap."
+ ],
+ "Boiling Blue Bully Belt": [
+  "Chase the green coins along the moving arrows.",
+  "Enter the timed box before the flag and push the Bully into lava.",
+  "Jump onto the smaller rotating cylinder near the end.",
+  "Step onto the round platform before the challenge box."
+ ],
+ "Trick Trap Tower": [
+  "Climb beside the first tower elevator.",
+  "Defeat the three Magikoopas at the summit.",
+  "Break bricks in the next tower to open a passage.",
+  "Drop left from the tower onto a cloud."
+ ],
+ "Rammerhead Reef": [
+  "Break the crates near the start and swim into the opening.",
+  "Pop the bubble among the sharks in the narrow channel.",
+  "Burn the spike ball in the pipe behind two circling sharks.",
+  "Swim to the high platform among the rising sharks."
+ ],
+ "Simmering Lava Lake": [
+  "Throw a boomerang over the lava near a Splorch.",
+  "Collect the ring of green coins.",
+  "Head toward the foreground on the big blue square.",
+  "Wait for lava to recede under the grating near the flag."
+ ],
+ "Bowser's Lava Lake Keep": [
+  "Slide down the wall above lava and kick back up.",
+  "Scale the drawbridge before hitting its switch.",
+  "Throw a boomerang across the lava after the flag.",
+  "Wall jump up the shaft near the switch."
+ ],
+ "Captain Toad Gets Thwomped": [
+  "Walk behind the first Thwomp.",
+  "Ride the lift through the hole.",
+  "Ride a Thwomp and dodge the missiles on the belt.",
+  "Move from the conveyor onto the next Thwomp.",
+  "Drop through the hole after dodging the missile."
+ ],
+ "Spiky Spike Bridge": [
+  "Move left past the Fire Bro.",
+  "Climb the pillar with a bell.",
+  "Scale the wall to the box and cross the falling block among winged skeletons.",
+  "Go down and left from the checkpoint."
+ ],
+ "Plessie's Dune Downhill": [
+  "Time a bounce from the first Splounder.",
+  "Hit the winged bug carrying the star.",
+  "Smash the last sandy Bowser.",
+  "Steer between the sand statues onto the hidden cloud path."
+ ],
+ "Cookie Cogworks": [
+  "Climb two cookies after the giant plant and leap across.",
+  "Drop where the horned ants emerge and enter the rotating cookie challenge.",
+  "Jump beyond the goal onto the distant cake and catch the rabbit.",
+  "Follow the horned ants underneath."
+ ],
+ "The Bowser Express": [
+  "Climb onto the train roof at the start.",
+  "Sweep up the green coins.",
+  "Check the passage by the Fire Bro.",
+  "Pound the expanding block in the tiny Goomba room to reach the roof."
+ ],
+ "Footlight Lane": [
+  "Test the detached path before the flag.",
+  "Run the green ring.",
+  "Use the Thwomp to reveal the hidden walkway in the box.",
+  "Climb invisible stairs right between the two missile types."
+ ],
+ "Deepwater Dungeon": [
+  "Climb above the moving water before the flag.",
+  "Scale the arch after Plessie and cross the fading blocks.",
+  "Climb to the cloud cannon before the final pipe.",
+  "Swim high left through the blue spikes."
+ ],
+ "A Beam in the Dark": [
+  "Use the large mirror to line up your jump.",
+  "Take a light box into the challenge and shine it on all six ghosts.",
+  "Get past the giant ghost in the last corridor.",
+  "Bring Luigi for the character switch."
+ ],
+ "Grumblump Inferno": [
+  "Jump onto the platform surrounded by lava.",
+  "Complete the ring of green coins.",
+  "Jump from the last rolling block.",
+  "Leap beside the Hammer Bro past the flag."
+ ],
+ "The Great Tower of Bowser Land": [
+  "Search the upper right roof after the zipline.",
+  "Push all four Bullies off the wheel.",
+  "Finish the green ring during the tower battle.",
+  "Climb the bell tree by the goalpole."
+ ],
+ "Rainbow Run": [
+  "Climb over the paired bricks to a pipe. Roll both balls home.",
+  "Light both torches after Plessie and complete the sky mosaic.",
+  "Run the green coin loop.",
+  "Hug the right side while riding Plessie."
+ ],
+ "Super Galaxy": [
+  "Jump above the bricks.",
+  "Climb the column among the rotating platforms.",
+  "Look under the warp box on the blue platforms.",
+  "Scale the blue panels over the checkpoint."
+ ],
+ "Rolling Ride Run": [
+  "Turn right in the first roller challenge.",
+  "Spin the little roller near the checkpoint.",
+  "Take two riders down the side corridor to the lift.",
+  "Use Rosalina on the side path at the end."
+ ],
+ "The Great Goal Pole": [
+  "Follow the first falling blocks.",
+  "Go far left before the Walleye.",
+  "Take the high route up the crumbling stairs.",
+  "Look behind the Walleye."
+ ],
+ "Super Block Land": [
+  "Extend blocks into stairs to reach the challenge box.",
+  "Bomb the stone block early in the next area.",
+  "Skip the warp box and wall jump up the extending tower.",
+  "Pound the giant floor block beside the jump pad."
+ ],
+ "Honeycomb Starway": [
+  "Break right and reveal the path or throw a boomerang.",
+  "Clear all flying bugs midway.",
+  "Throw a boomerang across the lava by the bees.",
+  "Reach out into space with a boomerang."
+ ],
+ "Gargantuan Grotto": [
+  "Break through the wall of Blurkers.",
+  "Bounce as Mega Mario and break two layers of blocks.",
+  "Use the underwater exit pipe and sweep the blue coins as Mega Mario.",
+  "Smash the giant blocks at the start."
+ ],
+ "Peepa's Fog Bog": [
+  "Pound the light by the right grave and use invincibility to rescue Captain Toad.",
+  "Enter the box to the right of the raft. Throw a snowball before getting close.",
+  "Throw a snowball off the side of the dock.",
+  "Choose the right route by the dash panels."
+ ],
+ "Cosmic Cannon Cluster": [
+  "Shoot the cracked wall on the right from the switchboard.",
+  "Blast the underwater bricks.",
+  "Shoot the track switches to steer toward the star.",
+  "Carry a cannon box on the switchboard."
+ ],
+ "Captain Toad Takes a Spin": [
+  "Hit the switch and walk past the Fizzlit.",
+  "Drop to the lower ledge.",
+  "Return to the ground and walk around.",
+  "Turn the camera below the third star and avoid both Fizzlits.",
+  "Use the last switch to open the route past the Fizzlit."
+ ],
+ "Night Falls on Really Rolling Hills": [
+  "Trace all eight green coins across the hills.",
+  "Stay high in the underground section.",
+  "Follow the low pipe and light every tile."
+ ],
+ "Spiky Mount Beanpole": [
+  "Check behind the highest tree at the start.",
+  "Claw through the brick wall and collect the blue coins inside the pipe.",
+  "Jump to the cloud at the summit."
+ ],
+ "Deep-Black Jungle Drift": [
+  "Follow the chain-link fences at the start.",
+  "Test the invisible foothold in the dark.",
+  "Use a light box and wall jump near the last warp box."
+ ],
+ "Trouble in Shadow-Play Alley": [
+  "Throw a boomerang above the doorway into the alley.",
+  "Check left of the Goomba stack guarding the box.",
+  "Climb onto the ledge to the right of the stack."
+ ],
+ "Back to Hands-On Hall": [
+  "Toss a baseball or fireball down the floor pipe to clear its spike.",
+  "Run the checkpoint green ring.",
+  "Strike the gong after the flag and explore the coin piles inside the box."
+ ],
+ "Gigantic Seasick Wreck": [
+  "Run the green ring near the start.",
+  "Check the thin ledge by the Octoomba right of the ship's warp box.",
+  "Use a Mega Mushroom by the end of the narrow walks."
+ ],
+ "Broken Blue Bully Belt": [
+  "Leap onto the sinking platform early.",
+  "Get past the rollers between sinking platforms.",
+  "Skip the goal pipe and glide toward the hidden cloud."
+ ],
+ "Switch Shock Circus": [
+  "Go behind spawn into the box. Flip all four wall panels.",
+  "Sweep up the green coins.",
+  "Throw a baseball or boomerang from the right edge."
+ ],
+ "Floating Fuzzy Time Mine": [
+  "Climb the wall near the start.",
+  "Break the giant brick in the cloud.",
+  "Run the final green ring."
+ ],
+ "Piranha Creeper Creek after Dark": [
+  "Light all eight opening torches.",
+  "Keep a fire flower for the twelve lights in the middle.",
+  "Ignite the last three by the goal."
+ ],
+ "Faster Fort Fire Bros.": [
+  "Break the stack of three Goombas.",
+  "Ride the Thwomp up and run left.",
+  "Pound the glowing circle past the lava pipes."
+ ],
+ "Sprawling Savanna Rabbit Run": [
+  "Corner the giant rabbit at the start.",
+  "Reach the cloud pipe above the stairs and travel through it.",
+  "Bring Toad for the switch beside the clouds."
+ ],
+ "Shiftier Boo Mansion": [
+  "Go left behind the giant ghost at spawn.",
+  "Ride the sofa past the empty painting to the clouds.",
+  "Check behind the big ghost above the falling platforms."
+ ],
+ "Pipeline Boom Lagoon": [
+  "Shoot the underwater stone wall with a cannon box.",
+  "Dive down near the three spike blocks.",
+  "Blast four blocks deep underwater and run the green ring."
+ ],
+ "Blast Block Skyway": [
+  "Check above the question block at the end of the first section.",
+  "Follow the hidden clouds at the checkpoint green ring.",
+  "Steer down the center of the last slide."
+ ],
+ "Towering Sunshine Seaside": [
+  "Light four torches beside the Goomba stack on the left.",
+  "Take the clear pipe to the cloud in the middle.",
+  "Wake the sleeping Goomba stack on the far right."
+ ],
+ "Honeycomb Skyway": [
+  "Throw a boomerang toward the block near spawn.",
+  "Look by the clear pipe over the lava panel.",
+  "Aim a boomerang left over the final lava tiles."
+ ],
+ "Spiky Spike Bridge Sneak": [
+  "Cross the bridge left of the Fire Bro and climb the column.",
+  "Climb the pillar guarded by the Fire Bro near the flag.",
+  "Cross the doughnut blocks by the large spiked platform."
+ ],
+ "Boss Blitz": [
+  "Beat Boss Brolder.",
+  "Beat both Hisstocrats.",
+  "Defeat Motley Bossblob."
+ ],
+ "Champion's Road": [
+  "Clear the blast blocks.",
+  "Pass the Fuzzies and swinging rollers.",
+  "Finish the dash panel sprint.",
+  "Walk up the steps to the flagpole."
+ ],
+ "Captain Toad's Fiery Finale": [
+  "Ride the red platform as the lava rises.",
+  "Enter the alcove as lava falls.",
+  "Tap the touch block to climb.",
+  "Cross the falling bridge to the upper lift.",
+  "Drop through the cloud opening.",
+  "Check the cloud before dropping through."
+ ],
+ "Mystery House Marathon": [
+  "Defeat three Koopas.",
+  "Swing past the roller.",
+  "Use both rocks and your feet on three switches.",
+  "Get fire from the back block and light four torches.",
+  "Climb the cabinet between ghost rings.",
+  "Break the lower left crate in the upper right cluster.",
+  "Clear the big Goomba and six little ones.",
+  "Throw a baseball through the bugs downhill.",
+  "Spring from the far right Hop-Chop.",
+  "Ride the crusher to the second floor.",
+  "Skate past the Walleyes.",
+  "Climb right for the switch then rush left.",
+  "Scramble up the missile tower.",
+  "Climb the blast steps.",
+  "Rush across four sinking cubes.",
+  "Climb to the open box in the rotating wall.",
+  "Dash after the rabbit.",
+  "Throw a ball at the high right switch.",
+  "Work up the middle of the wooden wheel.",
+  "Shove both Bullies into lava.",
+  "Extend the giant blocks into stairs.",
+  "Sprint along the narrow sky bridge.",
+  "Bounce up the row of creepers.",
+  "Bomb the rock cover and hit the three switches.",
+  "Feed the Fuzzies to the plants and clear the plants.",
+  "Follow the turning cookie to the right.",
+  "Climb left before the missiles destroy your path.",
+  "Cross the falling bridge past the Spikes.",
+  "Land one hit on Boom Boom.",
+  "Jump from the final cloud.",
+  "Pick it up in the last room before the last star."
+ ],
+ "Mystery House Melee": [
+  "Knock out both Galoombas.",
+  "Clear both Koopas.",
+  "Defeat the two Cat Goombas.",
+  "Dodge the beaks and clear four Conkdors.",
+  "Jump on both Fire Bros."
+ ],
+ "Mystery House Mad Dash": [
+  "Spring up the cliffs.",
+  "Dodge the ants on the sandy road.",
+  "Outrun the missile through the crates.",
+  "Jump past the Spikes.",
+  "Balance on the narrow bridge.",
+  "Dash beneath the crushers and jump at the exit.",
+  "Chain the three swings.",
+  "Run through the crowd of Goombas.",
+  "Dodge the sideways missiles.",
+  "Keep sprinting to the final star."
+ ],
+ "Mystery House Throwdown": [
+  "Throw downhill.",
+  "Jump and throw when red faces up.",
+  "Launch a ball from the spring into the switch.",
+  "Aim for the POW.",
+  "Throw at each panel."
+ ],
+ "Mystery House Claw Climb": [
+  "Check low on the first tower.",
+  "Scale the underground wall.",
+  "Time the climb as blocks appear.",
+  "Climb above the lava.",
+  "Reach the top of this tower.",
+  "Break the blocks before climbing.",
+  "Climb both walls in rhythm.",
+  "Cross sideways over lava.",
+  "Trigger the POW to clear the climb.",
+  "Rush up the collapsing blocks."
+ ],
+ "Mystery House Brawl": [
+  "Defeat three Chucks.",
+  "Break up three Snow Pokeys.",
+  "Take down both Flopters.",
+  "Beat three Boomerang Bros.",
+  "Catch the Coin Coffer.",
+  "Knock over all three stacks.",
+  "Clear three Fizzlits.",
+  "Track down three Magikoopas.",
+  "Clear all three creepers.",
+  "Rush the three Hammer Bros."
+ ],
+ "Chargin' Chuck Blockade": [
+  "Finish the encounter in Chargin' Chuck Blockade. Pick up the star before stepping into the exit box."
+ ],
+ "Big Galoomba Blockade": [
+  "Finish the encounter in Big Galoomba Blockade. Pick up the star before stepping into the exit box."
+ ],
+ "Sprixie House": [
+  "Step inside the little house on this world map and collect the free stamp."
+ ],
+ "Magikoopa Blockade": [
+  "Finish the encounter in Magikoopa Blockade. Pick up the star before stepping into the exit box."
+ ],
+ "A Banquet with Hisstocrat": [
+  "Finish the encounter in A Banquet with Hisstocrat. Pick up the star before stepping into the exit box."
+ ],
+ "Brolder Blockade": [
+  "Finish the encounter in Brolder Blockade. Pick up the star before stepping into the exit box."
+ ],
+ "Fire Bros. Hideout #1": [
+  "Finish the encounter in Fire Bros. Hideout #1. Pick up the star before stepping into the exit box."
+ ],
+ "Chargin' Chuck Blockade Is Back": [
+  "Finish the encounter in Chargin' Chuck Blockade Is Back. Pick up the star before stepping into the exit box."
+ ],
+ "Fire Bros. Hideout #2": [
+  "Finish the encounter in Fire Bros. Hideout #2. Pick up the star before stepping into the exit box."
+ ],
+ "Prince Bully Blockade": [
+  "Finish the encounter in Prince Bully Blockade. Pick up the star before stepping into the exit box."
+ ],
+ "Fire Bros. Hideout #3": [
+  "Finish the encounter in Fire Bros. Hideout #3. Pick up the star before stepping into the exit box."
+ ],
+ "Motley Bossblob's Big Battle": [
+  "Finish the encounter in Motley Bossblob's Big Battle. Pick up the star before stepping into the exit box."
+ ],
+ "Brolder Blockade Is Back": [
+  "Finish the encounter in Brolder Blockade Is Back. Pick up the star before stepping into the exit box."
+ ],
+ "Prince Bully Blockade Is Back": [
+  "Finish the encounter in Prince Bully Blockade Is Back. Pick up the star before stepping into the exit box."
+ ],
+ "Fire Bros. Hideout #4": [
+  "Finish the encounter in Fire Bros. Hideout #4. Pick up the star before stepping into the exit box."
+ ],
+ "Motley Bossblob's Encore": [
+  "Finish the encounter in Motley Bossblob's Encore. Pick up the star before stepping into the exit box."
+ ],
+ "Hisstocrat Returns": [
+  "Finish the encounter in Hisstocrat Returns. Pick up the star before stepping into the exit box."
+ ],
+ "Character stamps": [
+  "Clear every standard course as Mario. Check the character icons on the course list for gaps.",
+  "Clear every standard course as Luigi. Check the character icons on the course list for gaps.",
+  "Clear every standard course as Peach. Check the character icons on the course list for gaps.",
+  "Clear every standard course as Toad. Check the character icons on the course list for gaps.",
+  "Clear every standard course as Rosalina. Check the character icons on the course list for gaps."
+ ],
+ "Fur Step Island": [
+  "Follow the shipwreck to the lighthouse.",
+  "Return after the ending and ask Junior to paint the mark aboard the ship.",
+  "Chase the shadow across the deck after the story.",
+  "Search Fur Step Island for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Fur Step Island during a storm. Dodge as the fire hits."
+ ],
+ "Scamper Shores": [
+  "Scale the cat fences on the climb to the lighthouse.",
+  "Chase the shadow along the beach. Cut across the sand.",
+  "Carry the key back down the shore to the locked cage. Keep it dry.",
+  "Search Scamper Shores for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Scamper Shores during a storm. Dodge as the fire hits."
+ ],
+ "Pounce Bounce Isle": [
+  "Spring up the bounce pads toward the lighthouse.",
+  "Hit the timer and chain the spring jumps.",
+  "Bring the key down the bounce pads without landing in water.",
+  "Search Pounce Bounce Isle for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Pounce Bounce Isle during a storm. Dodge as the fire hits."
+ ],
+ "Fort Flaptrap": [
+  "Flip the panels beneath the bullies to throw them off.",
+  "Start the blue coin switch and follow the changing panels.",
+  "Hunt down the Magikoopas across the flip panels.",
+  "Search Fort Flaptrap for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Fort Flaptrap during a storm. Dodge as the fire hits."
+ ],
+ "Slipskate Slope": [
+  "Grab a skate for the downhill run to the lighthouse.",
+  "Use the skate to sweep each blue coin line before it fades.",
+  "Carry the key back up the icy slope to the cage.",
+  "Search Slipskate Slope for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Slipskate Slope during a storm. Dodge as the fire hits."
+ ],
+ "Clawswipe Colosseum": [
+  "Enter the arena through the opening near water level. Stomp Boom Boom.",
+  "Find the real Pom Pom by her pink weapon.",
+  "Revisit the arena for another fight with Boom Boom.",
+  "Search Clawswipe Colosseum for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Clawswipe Colosseum during a storm. Dodge as the fire hits."
+ ],
+ "Trickity Tower": [
+  "Pound the ground to reveal the hidden route above the starting shine.",
+  "Follow each blue coin line over the invisible path.",
+  "Hit the timer and watch the enemy shadows to read the path.",
+  "Search Trickity Tower for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Trickity Tower during a storm. Dodge as the fire hits."
+ ],
+ "Crisp Climb Castle": [
+  "Use a propeller box to climb the spinning towers.",
+  "Time your propeller bursts to reach each snowy ledge.",
+  "Track the moving shadow across the ice.",
+  "Search Crisp Climb Castle for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Crisp Climb Castle during a storm. Dodge as the fire hits."
+ ],
+ "Risky Whisker Island": [
+  "Catch the shadow before the floor drops out.",
+  "Use the potted plant to eat the Fuzzies.",
+  "Get around the back of the wall quickly on the falling blocks.",
+  "Search Risky Whisker Island for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Risky Whisker Island during a storm. Dodge as the fire hits."
+ ],
+ "Pipe Path Tower": [
+  "Follow the pipe network to the lighthouse.",
+  "Enter the tubes in the order the blue coins light up.",
+  "Carry the key outside the pipes back to the lock.",
+  "Search Pipe Path Tower for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Pipe Path Tower during a storm. Dodge as the fire hits."
+ ],
+ "Roiling Roller Isle": [
+  "Cross the rotating blocks and clear bombs from the path.",
+  "Start the timer and run with the rotating faces.",
+  "Carry the key along the solid edges as the platforms turn.",
+  "Search Roiling Roller Isle for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Roiling Roller Isle during a storm. Dodge as the fire hits."
+ ],
+ "Mount Magmeow": [
+  "Knock Prince Bully into the pipe, then kick him while small.",
+  "Return and ride the rails to the summit.",
+  "Switch direction on the rails to beat the timer.",
+  "Search Mount Magmeow for five red shards. Check both sides of the main route and the underside of platforms.",
+  "Stand before the Bowser-marked blocks on Mount Magmeow during a storm. Dodge as the fire hits."
+ ],
+ "Lakeside": [
+  "Spin the cat wheel between Pounce Bounce and Fort Flaptrap.",
+  "Cut off the rabbit on Plessie by the shore.",
+  "Start at the waterfall tunnel and dive through the gate.",
+  "Look next to the Lakeside bell and carry the kitten to its parent.",
+  "Bounce from the island mushrooms to the sky route after the ending.",
+  "Check the entrance to Scamper Shores after the ending.",
+  "Ride Plessie through the medal chain without stopping.",
+  "Return after the story for a second medal route."
+ ],
+ "Ruins": [
+  "Intercept the rabbit on the ice with Plessie.",
+  "Stay on the ice floe until it passes beneath the shine.",
+  "Pass through the timer gate and slide down the suspended path.",
+  "Climb the tree to the cloud cannon and break through the blocks.",
+  "Pound the switch on the ice and clear the enemies.",
+  "Lure a flame blast near the Ruins bell to reveal the route up.",
+  "Start at the water gate and chain dives with jumps.",
+  "Pound the switch near the approach to Slipskate Slope.",
+  "Carry three calico kittens back to the Ruins parent.",
+  "After the story chase the rabbit on open water.",
+  "Check below Slipskate Slope after the story.",
+  "Search the outer islands for the stranded Toad after the ending.",
+  "Ride the Ruins medal route after the story."
+ ],
+ "Wasteland": [
+  "Pound the switch near the Wasteland bell and finish the fight.",
+  "Spin the wheel on the small island by Risky Whisker and scramble up.",
+  "Scale the floodgate using the block ledges.",
+  "Trigger the switch at the waterfall and climb fast.",
+  "Check the lookout over the falls.",
+  "Ride Plessie through the gap in the goop to the arena.",
+  "Find the narrow water route to the island with the cloud launch.",
+  "Bring five calico kittens home to the Wasteland bell.",
+  "Cut inside the rabbit's turn on Plessie.",
+  "Use a high Plessie jump to reach the island ringed by goop.",
+  "Hit the timer gate and stay centered on the thin path.",
+  "Watch for a floating platform circling Mount Magmeow.",
+  "Return after the story and help the Toad being chased.",
+  "Finish the Wasteland chain of medals after the ending."
+ ],
+ "Lucky Isle": [
+  "After the ending look for the golden island during a storm. Ride Plessie to its ramp before Bowser retreats.",
+  "After the ending look for the golden island during a storm. Ride Plessie to its ramp before Bowser retreats.",
+  "After the ending look for the golden island during a storm. Ride Plessie to its ramp before Bowser retreats.",
+  "After the ending look for the golden island during a storm. Ride Plessie to its ramp before Bowser retreats.",
+  "After the ending look for the golden island during a storm. Ride Plessie to its ramp before Bowser retreats."
+ ]
+}
