@@ -1,0 +1,1134 @@
+{
+ "game_languages": [
+  "EuEs",
+  "UsEs"
+ ],
+ "interface": {
+  "World ": "Mundo ",
+  "WORLD": "MUNDO",
+  "SPRIXIE KINGDOM": "REINO DE LAS HADAS",
+  "World map": "Mapa de mundos",
+  "Checklist  >": "Lista  >",
+  "Worlds  >": "Mundos  >",
+  " collected": " conseguidos",
+  "All collected!": "¡Todo conseguido!",
+  "Collected": "Conseguido",
+  "Still to find": "Falta por encontrar",
+  "Tap to reveal the hint": "Toca para ver la pista",
+  "Ready for the next course": "Listo para el siguiente nivel",
+  "Waiting for 3D World": "Esperando a 3D World",
+  "Stay on Live to follow your course automatically.": "Quédate en En vivo para seguir tu nivel automáticamente.",
+  "RESERVE": "RESERVA",
+  "CURRENT": "ACTUAL",
+  "Waiting": "Esperando",
+  "Sprixie Kingdom": "Reino de las hadas",
+  "Lake Lapcat": "Mar de los Zarpazos",
+  "Power-ups": "Objetos",
+  "Live  >": "Listo  >",
+  "Hint  >": "Pista  >",
+  "Next  >": "Siguiente  >",
+  "<  Prev": "<  Anterior",
+  "<  Previous": "<  Anterior",
+  "Tap a circle to mark it or a name for a hint": "Toca un círculo para marcarlo o un nombre para ver la pista",
+  "Reserve": "Reserva",
+  "Current": "Actual",
+  "Tap to use": "Toca para usar",
+  "Enter a course": "Entra en un nivel",
+  "Player 1": "Jugador 1",
+  "No spare item": "Sin objeto de reserva",
+  "Use in a course": "Úsalo en un nivel",
+  "Worlds": "Mundos",
+  "Cat Shines": "Soles",
+  "Items": "Objetos",
+  "Live": "En vivo",
+  "Castle": "Castillo",
+  "Bowser": "Bowser",
+  "Star": "Estrella",
+  "Mushroom": "Champiñón",
+  "Flower": "Flor",
+  "Crown": "Corona",
+  "Train": "Tren",
+  "Tank": "Tanque",
+  "Mystery": "Misterio",
+  "Sprixie": "Hadina",
+  "Toad": "Toad",
+  "Small": "Pequeño",
+  "Super Bell": "Supercampana",
+  "Fire Flower": "Flor de fuego",
+  "Super Leaf": "Superhoja",
+  "Boomerang": "Flor bumerán",
+  "Lucky Bell": "Cascabel Fortuna",
+  "Invincible Leaf": "Hoja invencible",
+  "Mega": "Mega",
+  "Auto": "Auto",
+  "White Cat": "Gato blanco",
+  "Giga Cat": "Gigagato",
+  "Empty": "Vacío"
+ },
+ "courses": {
+  "Super Bell Hill": "La colina de la supercampana felina",
+  "Koopa Troopa Cave": "La gruta de los Koopas",
+  "Chargin' Chuck Blockade": "Un placaje en el camino",
+  "Mount Beanpole": "Hacia la cima de la montaña",
+  "Plessie's Plunging Falls": "Los rápidos de Plessie",
+  "Switch Scramble Circus": "El circo de los interruptores",
+  "Bowser's Highway Showdown": "Asalto a la autopista de Bowser",
+  "Captain Toad Goes Forth": "Primera expedición del Capitán Toad",
+  "Conkdor Canyon": "El desierto de los Picacóndores",
+  "Puffprod Peaks": "Tocando, flotando y a la cima escalando",
+  "Shadow-Play Alley": "El callejón de las sombras",
+  "Really Rolling Hills": "La desconcertante pradera rodante",
+  "Big Galoomba Blockade": "Goombayas en el camino",
+  "Double Cherry Pass": "El desfiladero de las cerezas",
+  "Bowser's Bullet Bill Brigade": "Asalto al batallón de tanques Bill Bala",
+  "Mystery House Melee": "Pegando fuerte en la casa del misterio",
+  "Sprixie House": "Casa de hadina",
+  "Snowball Park": "Patinando en el parque nevado",
+  "Chain-Link Charge": "¡Vaya con las vallas!",
+  "Shifty Boo Mansion": "La mansión horripilante de suelos deslizantes",
+  "Pretty Plaza Panic": "Pavor en el jardín encantador",
+  "Magikoopa Blockade": "Kameks en el camino",
+  "Pipeline Lagoon": "La laguna de las tuberías",
+  "Mount Must Dash": "A mil por hora",
+  "Switchboard Falls": "El valle de las cascadas",
+  "The Bullet Bill Express": "Asalto al convoy Bill Bala",
+  "A Banquet with Hisstocrat": "Batalla contra Su Serpenteza",
+  "Captain Toad Makes a Splash": "El Capitán Toad y el lago misterioso",
+  "Ant Trooper Hill": "El cuartel hormiguero",
+  "Piranha Creeper Creek": "La ciénaga de las Pirañas Reptantes",
+  "Brolder Blockade": "Rocolocos en el camino",
+  "Beep Block Skyway": "Una excursión por el espacio",
+  "Big Bounce Byway": "Trampolines hacia las alturas",
+  "Spike's Lost City": "Un ascenso espinoso",
+  "Fire Bros. Hideout #1": "Los Hermanos Fuego en el camino",
+  "Lava Rock Lair": "La fortaleza de las rocas rodantes",
+  "Mystery House Mad Dash": "A correr en la casa del misterio",
+  "Sunshine Seaside": "Un paseo por la playa",
+  "Tricky Trapeze Theater": "Entre columpios y trapecios",
+  "Backstreet Bustle": "Cerezas doblando la esquina",
+  "Chargin' Chuck Blockade Is Back": "Más placajes en el camino",
+  "Sprawling Savanna": "Viaje por la pradera salvaje",
+  "Bob-ombs Below": "Un sótano explosivo",
+  "Cakewalk Flip": "Dulces saltos",
+  "Searchlight Sneak": "Los focos delatadores",
+  "Fire Bros. Hideout #2": "Los Hermanos Fuego en el camino (II)",
+  "King Ka-thunk's Castle": "La fortaleza del Rey Marcoplás",
+  "Captain Toad Plays Peek-a-Boo": "El Capitán Toad y la mansión de Boo",
+  "Clear Pipe Cruise": "La ruta de las tuberías transparentes",
+  "Spooky Seasick Wreck": "Mareos en el naufragio fantasma",
+  "Hands-On Hall": "El castillo de las trampillas",
+  "Deep Jungle Drift": "Travesía en balsa por la jungla",
+  "Prince Bully Blockade": "El Príncipe Peleón en el camino",
+  "Ty-Foo Flurries": "Soplidos en la nieve",
+  "Bullet Bill Base": "Escalada a la fortaleza de Bill Bala",
+  "Fire Bros. Hideout #3": "Los Hermanos Fuego en el camino (III)",
+  "Fuzzy Time Mine": "Con los Fuzzys en los talones",
+  "Bowser's Bob-omb Brigade": "Asalto al convoy explosivo",
+  "Motley Bossblob's Big Battle": "El Burbufón Jefe en el camino",
+  "Mystery House Throwdown": "A bolazos en la casa del misterio",
+  "Fort Fire Bros.": "La fortaleza de los Hermanos Fuego",
+  "Switchblack Ruins": "¿Quién apagó la luz?",
+  "Red-Hot Run": "Bifurcaciones al rojo vivo",
+  "Boiling Blue Bully Belt": "A seguir las flechas",
+  "Brolder Blockade Is Back": "Los Rocolocos están de vuelta",
+  "Prince Bully Blockade Is Back": "El Príncipe Peleón ataca de nuevo",
+  "Fire Bros. Hideout #4": "Los Hermanos Fuego en el camino (IV)",
+  "Trick Trap Tower": "Las torres de las trampas",
+  "Rammerhead Reef": "La fosa submarina de los peces martillo",
+  "Simmering Lava Lake": "Paseo volcánico",
+  "Bowser's Lava Lake Keep": "La guarida volcánica de Bowser",
+  "Captain Toad Gets Thwomped": "El Capitán Toad y las correas transportadoras",
+  "Spiky Spike Bridge": "Pasarelas espinosas",
+  "Plessie's Dune Downhill": "Las dunas de Plessie",
+  "Cookie Cogworks": "Una estrafalaria y dulce maquinaria",
+  "The Bowser Express": "Asalto al convoy enemigo",
+  "Footlight Lane": "Un viaje sonado",
+  "Deepwater Dungeon": "A la deriva entre las mareas",
+  "A Beam in the Dark": "Luces y sombras en la mansión",
+  "Grumblump Inferno": "Rodando por el valle de lava",
+  "Motley Bossblob's Encore": "El Burbufón Jefe contraataca",
+  "Hisstocrat Returns": "Su Serpenteza planta nueva cara",
+  "The Great Tower of Bowser Land": "Ascenso a la torre de Bowser",
+  "Mystery House Claw Climb": "Trepando en la casa del misterio",
+  "Rainbow Run": "La ruta del arcoíris",
+  "Super Galaxy": "La vía galáctica",
+  "Rolling Ride Run": "¡Qué rollo de rollos!",
+  "The Great Goal Pole": "La caza del banderín",
+  "Super Block Land": "El país de los bloques",
+  "Honeycomb Starway": "Paseo hexagonal entre las estrellas",
+  "Gargantuan Grotto": "La megacaverna",
+  "Peepa's Fog Bog": "Fantasmirones en la niebla",
+  "Cosmic Cannon Cluster": "Zona cañonera de alto riesgo",
+  "Captain Toad Takes a Spin": "El Capitán Toad y la sala giratoria",
+  "Night Falls on Really Rolling Hills": "Desconcertante contrarreloj rodante",
+  "Spiky Mount Beanpole": "Hacia la cumbre espinosa",
+  "Deep-Black Jungle Drift": "Travesía a medianoche por la jungla",
+  "Trouble in Shadow-Play Alley": "El callejón de las Torres Goomba",
+  "Back to Hands-On Hall": "Pelotas y peligros en el castillo",
+  "Gigantic Seasick Wreck": "La gigantesca flota fantasma",
+  "Broken Blue Bully Belt": "Sigue la flecha sin caer en la brecha",
+  "Mystery House Brawl": "Pegando de nuevo en la casa del misterio",
+  "Switch Shock Circus": "El electrizante circo de los interruptores",
+  "Floating Fuzzy Time Mine": "La mina acuática de los Fuzzys",
+  "Piranha Creeper Creek after Dark": "La sombría ciénaga de las Pirañas",
+  "Faster Fort Fire Bros.": "Contra el reloj en la fortaleza de fuego",
+  "Sprawling Savanna Rabbit Run": "Tras los conejos en la pradera salvaje",
+  "Shiftier Boo Mansion": "Espejismos en la mansión deslizante",
+  "Pipeline Boom Lagoon": "La laguna de los cañones",
+  "Blast Block Skyway": "Una excursión acelerada por el espacio",
+  "Towering Sunshine Seaside": "La playa de las Torres Goomba",
+  "Honeycomb Skyway": "Paseo hexagonal en el cielo azul",
+  "Spiky Spike Bridge Sneak": "Las luminosas pasarelas espinosas",
+  "Boss Blitz": "El desfile de los jefes",
+  "Champion's Road": "La prueba final de los campeones",
+  "Captain Toad's Fiery Finale": "El Capitán Toad y el desafío final",
+  "Mystery House Marathon": "La casa del misterio extrema",
+  "Fur Step Island": "Islote Bigotes",
+  "Scamper Shores": "Acantilados Afilauñas",
+  "Pounce Bounce Isle": "Ruinas Saltarinas",
+  "Fort Flaptrap": "Bastión Peleón",
+  "Slipskate Slope": "Descenso Deslizante",
+  "Clawswipe Colosseum": "Coliseo Minino",
+  "Trickity Tower": "Torre Invisible",
+  "Crisp Climb Castle": "Fuerte Gelicóptero",
+  "Risky Whisker Island": "Isla Ronrorriesgo",
+  "Pipe Path Tower": "Torre Tuberíntica",
+  "Roiling Roller Isle": "Escollo de las Siete Vidas",
+  "Mount Magmeow": "Monte Magmarramiau",
+  "Lakeside": "Orilla",
+  "Ruins": "Restos",
+  "Wasteland": "Páramo",
+  "Lucky Isle": "Isla Fortuna",
+  "Character stamps": "Sellos de personajes"
+ },
+ "objectives": {
+  "Make the Lighthouse Shine": "Que brille el faro",
+  "Junior's Graffiti Gratitude": "El grafiti de Bowser Jr.",
+  "Fury Shadow on Deck": "Sombra Furiosa en cubierta",
+  "Five Cat Shine Shards": "Cinco fragmentos de sol felino",
+  "Blast the Fury Blocks": "Rompe los bloques furia",
+  "Fury Shadow by the Shore": "Sombra Furiosa en la playa",
+  "Key to the Cat Shine": "La llave del sol felino",
+  "Hurry! Jump High, Jump Fast!": "¡Rápido! ¡Salta alto!",
+  "Bully the Cat Bullies": "Tira a los Peleones felinos",
+  "Blue Coin Bustle": "Carrera de monedas azules",
+  "Show's Over, Cat Magikoopas": "Se acabó, Kameks felinos",
+  "Clash with Cat Boom Boom": "Duelo con Bum Bum felino",
+  "Cat Pom Pom's Counterattack": "Pum Pum felina contraataca",
+  "Final Bout with Cat Boom Boom": "Duelo final con Bum Bum felino",
+  "So Close Yet So Far": "Tan cerca y tan lejos",
+  "Hurry! Watch Your Step!": "¡Rápido! ¡Cuidado al pisar!",
+  "Hurry! Fly through the Frost!": "¡Rápido! ¡Vuela por la nieve!",
+  "Fury Shadow on Ice": "Sombra Furiosa sobre hielo",
+  "Fury Shadow Hops to It": "Sombra Furiosa a saltos",
+  "Feasting on Fuzzies": "Banquete de Fuzzys",
+  "Hurry! Hop behind the Wall!": "¡Rápido! ¡Tras la pared!",
+  "Hurry! Hot Cross Run!": "¡Rápido! ¡Corre por la cruz!",
+  "Back Off, Cat Prince Bully!": "¡Atrás, Príncipe Peleón!",
+  "Atop Mount Magmeow": "En la cima del Magmarramiau",
+  "Hurry! Steer the Switchboards!": "¡Rápido! ¡Guía los rieles!",
+  "Climb to the Shine": "Trepa hasta el sol",
+  "Shoreside Rabbit Plays Tag": "El conejo de la orilla",
+  "Hurry! Dash and Dive!": "¡Rápido! ¡Corre y bucea!",
+  "Lost Kitten by the Shore": "Gatito perdido en la orilla",
+  "Bounce and Trounce in the Clouds": "Rebotes y golpes en las nubes",
+  "Toad Brigade: Lost Leader": "Escuadrón Toad: jefe perdido",
+  "Plessie Medal Collector": "Medallas de Plessie: colección",
+  "Plessie Medal Catcher": "Medallas de Plessie: a la caza",
+  "Ruins Rabbit Plays Tag": "El conejo de los Restos",
+  "Go with the Floe": "Sobre el témpano",
+  "Hurry! Slide through the Sky!": "¡Rápido! ¡Tobogán del cielo!",
+  "Dash and Smash in the Clouds": "Carrera y golpes en las nubes",
+  "Slippery Skirmish": "Pelea resbalosa",
+  "Gazing Down at the Islands": "Mirando las islas desde lo alto",
+  "Hurry! Swim and Slide!": "¡Rápido! ¡Nada y deslízate!",
+  "Cold Cove Combat": "Combate en la cala helada",
+  "Lost Kittens near the Ruins": "Gatitos perdidos en los Restos",
+  "Lake Rabbit Plays Tag": "El conejo del lago",
+  "Toad Brigade: Stuck under the Slope": "Escuadrón Toad: atrapado abajo",
+  "Toad Brigade: Cuddly Castaway": "Escuadrón Toad: el náufrago",
+  "Plessie Medal Mania": "Medallas de Plessie: la fiebre",
+  "Footprint Free-for-all": "Pelea entre huellas",
+  "Spin, Scramble, Shine": "Gira, trepa y brilla",
+  "On the Floodgate's Edge": "Al borde de la compuerta",
+  "Hurry! Climb the Falls!": "¡Rápido! ¡Trepa la cascada!",
+  "Gazing Over the Falls": "Mirador sobre la cascada",
+  "Surprise Prizefight": "Combate sorpresa",
+  "Jump and Thump in the Clouds": "Saltos y golpes en las nubes",
+  "Lost Kittens in the Wasteland": "Gatitos perdidos en el Páramo",
+  "Wasteland Rabbit Plays Tag": "El conejo del Páramo",
+  "Shining on a Hidden Isle": "Brillo en una isla oculta",
+  "Hurry! Slip to the Shine!": "¡Rápido! ¡Resbala hasta el sol!",
+  "Gazing Down at Lava": "Mirando la lava desde lo alto",
+  "Toad Brigade: Hot Pursuit": "Escuadrón Toad: en apuros",
+  "Plessie Medal Master": "Medallas de Plessie: maestría",
+  "Visit 1": "Visita 1",
+  "Visit 2": "Visita 2",
+  "Visit 3": "Visita 3",
+  "Visit 4": "Visita 4",
+  "Visit 5": "Visita 5",
+  "Mario": "Mario",
+  "Luigi": "Luigi",
+  "Peach": "Peach",
+  "Toad": "Toad",
+  "Rosalina": "Rosalina",
+  "Stamp": "Sello",
+  "Green Star 1": "Estrella verde 1",
+  "Green Star 2": "Estrella verde 2",
+  "Green Star 3": "Estrella verde 3",
+  "Green Star 4": "Estrella verde 4",
+  "Green Star 5": "Estrella verde 5",
+  "Green Star 6": "Estrella verde 6",
+  "Green Star 7": "Estrella verde 7",
+  "Green Star 8": "Estrella verde 8",
+  "Green Star 9": "Estrella verde 9",
+  "Green Star 10": "Estrella verde 10",
+  "Green Star 11": "Estrella verde 11",
+  "Green Star 12": "Estrella verde 12",
+  "Green Star 13": "Estrella verde 13",
+  "Green Star 14": "Estrella verde 14",
+  "Green Star 15": "Estrella verde 15",
+  "Green Star 16": "Estrella verde 16",
+  "Green Star 17": "Estrella verde 17",
+  "Green Star 18": "Estrella verde 18",
+  "Green Star 19": "Estrella verde 19",
+  "Green Star 20": "Estrella verde 20",
+  "Green Star 21": "Estrella verde 21",
+  "Green Star 22": "Estrella verde 22",
+  "Green Star 23": "Estrella verde 23",
+  "Green Star 24": "Estrella verde 24",
+  "Green Star 25": "Estrella verde 25",
+  "Green Star 26": "Estrella verde 26",
+  "Green Star 27": "Estrella verde 27",
+  "Green Star 28": "Estrella verde 28",
+  "Green Star 29": "Estrella verde 29",
+  "Green Star 30": "Estrella verde 30"
+ },
+ "hints": {
+  "Super Bell Hill": [
+   "En la primera tubería transparente, toma el desvío de arriba.",
+   "Atrapa al conejito que da vueltas al estanque, pasando el banderín.",
+   "Atrapa al conejo grande de arriba. Cruza el puente blanco como Mega Mario y rompe el suelo de piedra.",
+   "Entra en la tubería verde junto al banderín antes de volverte gigante."
+  ],
+  "Koopa Troopa Cave": [
+   "Salta a las nubes que hay bajo tierra.",
+   "Sube los escalones morados y vence a los dos Koopas de la caja misteriosa.",
+   "Derriba la torre de Goombas de la última sala.",
+   "Salta sobre el bloque largo junto a la tubería transparente para revelar escalones. Entra en la tubería de la pared."
+  ],
+  "Mount Beanpole": [
+   "Trepa al árbol que está a la izquierda del inicio.",
+   "Golpea el bloque POW para abrir una tubería a media subida. Recoge las monedas azules.",
+   "Sube más allá de la cima hasta el cañón de nube y completa la ruta del cielo.",
+   "Salta entre las paredes del hueco estrecho cerca del inicio."
+  ],
+  "Plessie's Plunging Falls": [
+   "Salta desde la primera rampa.",
+   "Gira a la izquierda y cruza la cascada brillante en vez de seguir las curvas.",
+   "Salta justo cuando Plessie deje la última caída alta.",
+   "Sigue el río con curvas hasta el final. Vuelve otra vez por la estrella de la cascada."
+  ],
+  "Switch Scramble Circus": [
+   "Salta entre las paredes sobre la caja de teletransporte antes del banderín.",
+   "Entra en la caja detrás de las mariquitas y quema las cajas de la esquina izquierda.",
+   "Vence al Kamek de la plataforma móvil de interruptores.",
+   "Sube a la plataforma más cercana a la meta antes de que los interruptores la bajen."
+  ],
+  "Bowser's Highway Showdown": [
+   "Pasa por el aro verde y recoge las ocho monedas.",
+   "Gira la rueda felina y trepa rápido por la pared elevada.",
+   "Derriba la torre de Goombas.",
+   "Patea una bomba hacia los bloques agrietados bajo la rueda felina."
+  ],
+  "Captain Toad Goes Forth": [
+   "Mira debajo de la plataforma amarilla móvil.",
+   "Usa el elevador para cruzar el hueco cuesta arriba.",
+   "Pasa por detrás del elevador y entra en el túnel izquierdo.",
+   "Usa el túnel derecho y sube más allá de los insectos.",
+   "Sigue la cornisa estrecha pasando las mariquitas."
+  ],
+  "Conkdor Canyon": [
+   "Trepa la pared alta del inicio con el traje felino.",
+   "No venzas al Picacóndor. Haz que clave el pico en el bloque del fondo a la derecha.",
+   "Rescata al Capitán Toad del último Picacóndor.",
+   "Mira antes de las últimas plataformas móviles, camino a la meta."
+  ],
+  "Puffprod Peaks": [
+   "Salta entre las paredes a la izquierda del muro de cristal, antes del banderín.",
+   "Sube con las plataformas de viento al cañón de nube. Completa la ruta del cielo.",
+   "Mira debajo de la última de las tres plataformas que suben: hay un elevador de hélice.",
+   "Sube la plataforma derecha del primer par y pasa por debajo."
+  ],
+  "Shadow-Play Alley": [
+   "Sigue la primera sombra con forma de estrella hacia el frente.",
+   "Entra en la caja tras la zona de sombras y usa el interruptor del suelo para ver la estrella.",
+   "Pasa detrás de la salida y derriba el monstruo de madera que asusta al Capitán Toad.",
+   "Rompe con las garras el suelo bajo la silueta de la gran Planta Piraña."
+  ],
+  "Really Rolling Hills": [
+   "Trepa como gato entre las dos tuberías transparentes.",
+   "Rompe los bloques de cristal bajo tierra. Entra en la tubería e ilumina todos los paneles.",
+   "Déjate caer en el hueco entre las últimas ruedas giratorias.",
+   "Lleva a Mario al interruptor de personaje cerca del inicio."
+  ],
+  "Double Cherry Pass": [
+   "Rompe las cajas de madera de la zona inicial.",
+   "Pon dos copias en los interruptores dobles después de los enemigos en fila.",
+   "Lleva cuatro copias al elevador junto a la meta o trepa como gato.",
+   "Deja una copia sobre el bloque extensible de la izquierda y golpéalo desde abajo."
+  ],
+  "Bowser's Bullet Bill Brigade": [
+   "Mira entre las tres plantas de fuego de los primeros tanques.",
+   "Rompe la caja de un tanque pequeño del siguiente convoy.",
+   "Conserva una caja cañón y dispara a la cara de madera del final.",
+   "Rompe las cajas que protegen la reja de metal."
+  ],
+  "Snowball Park": [
+   "Entra en el hoyo detrás de los insectos voladores.",
+   "Persigue al conejo pasando el banderín.",
+   "Trepa al árbol antes de la última tubería y planea hasta el hueco de la pared.",
+   "Sigue el camino estrecho de hielo."
+  ],
+  "Chain-Link Charge": [
+   "Salta entre los dos aros dorados.",
+   "Usa las vallas móviles hasta la derecha del todo y salta a la nube.",
+   "Gira la rueda felina pasando la tubería y trepa rápido.",
+   "Trepa la valla detrás de la entrada de la tubería transparente."
+  ],
+  "Shifty Boo Mansion": [
+   "Pasa detrás del retrato del fantasma y entra en el desafío giratorio.",
+   "Rodea los estantes de la biblioteca por la izquierda.",
+   "Sube al sofá del final del pasillo y revisa la tubería falsa.",
+   "Siéntate en el sofá flotante justo después de la primera estrella."
+  ],
+  "Pretty Plaza Panic": [
+   "Al empezar, camina hacia atrás hasta la nube invisible.",
+   "Atrapa al conejo de la plaza.",
+   "Completa la ruta del cañón de nube.",
+   "Usa a Peach en el interruptor a la izquierda del conejo."
+  ],
+  "Pipeline Lagoon": [
+   "Nada hacia arriba cuando suba el agua al final de la primera inmersión.",
+   "Dispara a la pared agrietada con una caja cañón y entra en la tubería dorada.",
+   "Nada por encima de la columna de peces espinosos.",
+   "Busca un túnel hacia arriba cerca del banderín."
+  ],
+  "Mount Must Dash": [
+   "Corre por el desvío de abajo.",
+   "Entra en la caja detrás de los insectos voladores y corre tras el conejo.",
+   "Planea o trepa por encima de la última caja de teletransporte.",
+   "Rebota por las plataformas de resortes."
+  ],
+  "Switchboard Falls": [
+   "Salta a la tubería junto a los tres relojes. Muévete mientras caes.",
+   "Inclínate a la izquierda bajo la cascada y agáchate para cruzar la pared.",
+   "Toma el riel diagonal derecho y sube más allá del Fuzzy gigante.",
+   "Ve a la izquierda y baja a la plataforma inferior."
+  ],
+  "The Bullet Bill Express": [
+   "Busca al inicio en el borde derecho del último vagón.",
+   "Derriba la torre de Goombas.",
+   "Usa la tubería del vagón plano para ir al otro tren y libera al Capitán Toad de la caja.",
+   "Vence al Hermano Fuego dentro del vagón."
+  ],
+  "Captain Toad Makes a Splash": [
+   "Rodea hasta la orilla opuesta.",
+   "Toma el desvío hacia arriba de la tubería submarina.",
+   "Vuelve a entrar y sigue el desvío del centro.",
+   "Camina por el fondo del estanque.",
+   "Pisa el interruptor para subir el muelle y cruza las tablas."
+  ],
+  "Ant Trooper Hill": [
+   "Trepa como gato la pared junto a la salida de la cueva.",
+   "Entra en la tubería junto a las púas, pasando el banderín, y súbete a los Hormigoides.",
+   "Cruza las últimas púas sobre un Hormigoide grande.",
+   "Dentro de la cueva, trepa por la pared de los Hormigoides."
+  ],
+  "Piranha Creeper Creek": [
+   "Haz el desafío antes del banderín y rebota en las cuatro Pirañas Reptantes.",
+   "Bucea hasta el punto más bajo pasando el banderín.",
+   "Completa el aro verde cerca del final.",
+   "Rebota en una Piraña Reptante hacia el hueco oculto con monedas."
+  ],
+  "Beep Block Skyway": [
+   "En el desvío, ve a la izquierda junto al Hermano Bumerán.",
+   "Entra en la tubería junto a los relojes antes del tobogán. Recoge las monedas azules.",
+   "Baja dos copias por el tobogán hasta los interruptores dobles.",
+   "Lleva cuatro copias al elevador a la izquierda del banderín o trepa como gato."
+  ],
+  "Big Bounce Byway": [
+   "Rebota en un Ñampolín hacia el hueco de la pared.",
+   "Sube rebotando en los hongos junto al banderín.",
+   "Usa un resorte o el traje felino para trepar la valla de la sala con tiempo.",
+   "Salta entre los dos anillos giratorios de insectos voladores."
+  ],
+  "Spike's Lost City": [
+   "Ilumina todos los paneles del desafío de la tubería.",
+   "Trepa la pared curva después del banderín.",
+   "Salta a la plataforma que se balancea.",
+   "Sigue las escaleras inclinadas y rodea por detrás a los tres Spikes."
+  ],
+  "Lava Rock Lair": [
+   "Deja un Rocoloco aturdido en un interruptor y párate en el otro.",
+   "En la caja tras la tubería de lava, pon rocas en dos interruptores y párate en el tercero.",
+   "Lanza un Rocoloco desde el borde hacia la estrella flotante.",
+   "Trepa la pared izquierda después de la tubería que cruza la lava."
+  ],
+  "Sunshine Seaside": [
+   "Rompe el Goomba de arena de más a la derecha.",
+   "Bucea cerca de la caja de teletransporte e ilumina los paneles por la tubería.",
+   "Ve a la derecha del todo, entra en la cueva y vence a los insectos que rodean al Capitán Toad.",
+   "Llega con Plessie a la plataforma de madera."
+  ],
+  "Tricky Trapeze Theater": [
+   "Mira hacia arriba al inicio del nivel.",
+   "Entra en la tubería a la derecha de las plataformas giratorias y junta las monedas azules.",
+   "Completa el aro de monedas verdes antes de la salida.",
+   "Rebota en el hongo al fondo de las plataformas giratorias."
+  ],
+  "Backstreet Bustle": [
+   "Da un sentón en la baldosa agrietada a la izquierda del inicio.",
+   "Lleva tres copias al elevador del otro lado del hueco.",
+   "Usa cuatro copias en el elevador izquierdo o trepa con una campana.",
+   "Lleva a Toad a su interruptor de personaje."
+  ],
+  "Sprawling Savanna": [
+   "Déjate caer por el hueco pequeño cerca de las tuberías transparentes.",
+   "Persigue al conejo brillante de la montaña.",
+   "Completa el aro de monedas verdes cerca del final.",
+   "Sigue a los Hormigoides al hoyo y usa la caja para llegar al gigante."
+  ],
+  "Bob-ombs Below": [
+   "Activa el bloque POW detrás de la pared morada, antes de la tubería.",
+   "Atrapa al conejo justo después del banderín.",
+   "Usa el cañón de nube e ilumina el retrato de píxeles.",
+   "Abre la pared agrietada con una bomba y busca en el pasaje."
+  ],
+  "Cakewalk Flip": [
+   "Pon los paneles en azul y revisa la esquina del fondo a la izquierda.",
+   "Entra en la tubería vigilada y guía la bola hasta el interruptor.",
+   "Recoge todas las monedas verdes del aro.",
+   "Sube dos copias en el elevador del final o lanza un bumerán."
+  ],
+  "Searchlight Sneak": [
+   "Rebota en un trampolín para llegar a la cornisa alta.",
+   "Atrae un misil a la pared agrietada. Trepa rápido en la sala con tiempo.",
+   "Guía un misil felino hacia el recinto de piedra.",
+   "Mira en los bloques iluminados después del banderín."
+  ],
+  "King Ka-thunk's Castle": [
+   "Completa el aro de monedas verdes.",
+   "Salta por el marco móvil pasando el banderín.",
+   "Trepa la pared a la derecha de la caja de teletransporte.",
+   "Trepa la pared junto a los marcos giratorios."
+  ],
+  "Captain Toad Plays Peek-a-Boo": [
+   "Entra por la puerta del inicio y sube el elevador de cristal.",
+   "Baja la cuesta y entra por la puerta izquierda.",
+   "Sube los bloques táctiles que tienes debajo.",
+   "Pasa entre los fantasmas sobre los bloques táctiles.",
+   "Cae por los bloques dona después de la rampa."
+  ],
+  "Clear Pipe Cruise": [
+   "Usa una Superestrella para eliminar las bolas con púas de la tubería.",
+   "Elige el desvío lleno de Fuzzys antes del banderín.",
+   "Completa el desafío del cielo del cañón de nube.",
+   "Camina por encima de la tubería transparente pasando el banderín."
+  ],
+  "Spooky Seasick Wreck": [
+   "Tira a los Peleones por la borda.",
+   "Baja por debajo del círculo de fantasmas de la bodega.",
+   "Cruza el último puente que se inclina.",
+   "Busca entre los fantasmas dentro del barco."
+  ],
+  "Hands-On Hall": [
+   "Abre las dos paredes ocultas y revisa detrás de las puertas corredizas.",
+   "Usa una caja de hélice para bajar por el hueco exterior.",
+   "Toca el gong de la sala lateral. Entra en la caja y vence a Spike.",
+   "Sigue los rodillos con púas hacia afuera y vuela sobre el techo central."
+  ],
+  "Deep Jungle Drift": [
+   "Mira junto a la tubería transparente mientras avanza la balsa.",
+   "Completa el aro de monedas verdes después del banderín.",
+   "Trepa con una campana junto a la última caja de teletransporte.",
+   "Revisa la reja azul cerca de la primera estrella."
+  ],
+  "Ty-Foo Flurries": [
+   "Salta sobre los dos bloques cerca de Soploncio para revelar un escalón.",
+   "Cruza las púas después del banderín. Patina por la sala con tiempo.",
+   "Cruza el foso con una ráfaga de viento.",
+   "Pasa patinando la primera plataforma con púas."
+  ],
+  "Bullet Bill Base": [
+   "Sube al punto más alto del tramo inicial.",
+   "Entra en la caja del banderín y corre alrededor de la pared móvil.",
+   "Trepa por la banda vertical izquierda y sigue la de arriba a la derecha.",
+   "Salta a los ladrillos cerca de la meta."
+  ],
+  "Fuzzy Time Mine": [
+   "Mira debajo de la nube justo después del sello.",
+   "Usa el balancín durante la persecución lateral.",
+   "Revisa el hueco detrás de las prensas.",
+   "Métete detrás de una de las primeras prensas."
+  ],
+  "Bowser's Bob-omb Brigade": [
+   "Pon bombas en los bloques grandes del suelo para crear escalones.",
+   "Rompe el bloque de piedra con una bomba.",
+   "Da un sentón en el bloque enorme para formar una torre.",
+   "Rompe con una bomba la pared detrás de la tubería del jefe."
+  ],
+  "Fort Fire Bros.": [
+   "Toma el desvío alto de la tubería en forma de H.",
+   "Revela escalones después del banderín y guía la bola en el desafío de la tubería.",
+   "Completa el aro de monedas verdes.",
+   "Da un sentón en el bloque entre las barras de fuego giratorias."
+  ],
+  "Switchblack Ruins": [
+   "Enciende las cuatro antorchas de la sala redonda.",
+   "Sigue a la derecha después del banderín hasta una sala oculta.",
+   "Revela un escalón oculto detrás de la última tubería.",
+   "Salta a la plataforma de más a la derecha en la sala de lava."
+  ],
+  "Red-Hot Run": [
+   "En la primera bifurcación, ve por la derecha.",
+   "Corre por las ocho monedas verdes.",
+   "Sigue el carril del centro y salta los rodillos.",
+   "Mantente a la izquierda pasando los rodillos con púas y salta el hueco."
+  ],
+  "Boiling Blue Bully Belt": [
+   "Sigue las monedas verdes por las flechas móviles.",
+   "Entra en la caja con tiempo antes del banderín y empuja al Peleón a la lava.",
+   "Salta al cilindro giratorio más pequeño cerca del final.",
+   "Súbete a la plataforma redonda antes de la caja del desafío."
+  ],
+  "Trick Trap Tower": [
+   "Trepa junto al primer elevador de la torre.",
+   "Vence a los tres Kameks de la cima.",
+   "Rompe ladrillos en la siguiente torre para abrir un pasaje.",
+   "Déjate caer a la izquierda de la torre hasta una nube."
+  ],
+  "Rammerhead Reef": [
+   "Rompe las cajas cerca del inicio y nada por la abertura.",
+   "Revienta la burbuja entre los tiburones del canal estrecho.",
+   "Quema la bola con púas en la tubería tras los dos tiburones que dan vueltas.",
+   "Nada hasta la plataforma alta entre los tiburones que suben."
+  ],
+  "Simmering Lava Lake": [
+   "Lanza un bumerán sobre la lava cerca de una Magmabola.",
+   "Recoge el aro de monedas verdes.",
+   "Ve hacia el frente sobre el cuadro azul grande.",
+   "Espera a que baje la lava debajo de la rejilla cerca del banderín."
+  ],
+  "Bowser's Lava Lake Keep": [
+   "Deslízate por la pared sobre la lava y salta de vuelta hacia arriba.",
+   "Trepa el puente levadizo antes de pisar su interruptor.",
+   "Lanza un bumerán sobre la lava después del banderín.",
+   "Salta entre las paredes del hueco cerca del interruptor."
+  ],
+  "Captain Toad Gets Thwomped": [
+   "Pasa por detrás del primer Thwomp.",
+   "Sube con el elevador por el hoyo.",
+   "Súbete a un Thwomp y esquiva los misiles de la banda.",
+   "Pasa de la banda transportadora al siguiente Thwomp.",
+   "Cae por el hoyo después de esquivar el misil."
+  ],
+  "Spiky Spike Bridge": [
+   "Ve a la izquierda pasando al Hermano Fuego.",
+   "Trepa el pilar con una campana.",
+   "Trepa la pared hasta la caja y cruza el bloque que cae entre los esqueletos alados.",
+   "Ve hacia abajo y a la izquierda desde el banderín."
+  ],
+  "Plessie's Dune Downhill": [
+   "Rebota en el momento justo en el primer Splounder.",
+   "Golpea al insecto volador que lleva la estrella.",
+   "Destruye el último Bowser de arena.",
+   "Pasa entre las estatuas de arena hacia el camino oculto de nubes."
+  ],
+  "Cookie Cogworks": [
+   "Sube dos galletas después de la planta gigante y salta al otro lado.",
+   "Cae donde salen los Hormigoides picudos y entra en el desafío de la galleta giratoria.",
+   "Salta más allá de la meta al pastel lejano y atrapa al conejo.",
+   "Sigue a los Hormigoides picudos por debajo."
+  ],
+  "The Bowser Express": [
+   "Trepa al techo del tren al inicio.",
+   "Recoge las monedas verdes.",
+   "Revisa el pasaje junto al Hermano Fuego.",
+   "Da un sentón en el bloque extensible de la sala de mini Goombas para llegar al techo."
+  ],
+  "Footlight Lane": [
+   "Prueba el camino separado antes del banderín.",
+   "Completa el aro verde.",
+   "Usa el Thwomp para revelar la pasarela oculta de la caja.",
+   "Sube las escaleras invisibles entre los dos tipos de misiles."
+  ],
+  "Deepwater Dungeon": [
+   "Sube por encima del agua móvil antes del banderín.",
+   "Trepa el arco después de Plessie y cruza los bloques que desaparecen.",
+   "Sube al cañón de nube antes de la última tubería.",
+   "Nada arriba a la izquierda entre las púas azules."
+  ],
+  "A Beam in the Dark": [
+   "Usa el espejo grande para calcular tu salto.",
+   "Lleva un bloque linterna al desafío e ilumina a los seis fantasmas.",
+   "Pasa al fantasma gigante del último pasillo.",
+   "Lleva a Luigi al interruptor de personaje."
+  ],
+  "Grumblump Inferno": [
+   "Salta a la plataforma rodeada de lava.",
+   "Completa el aro de monedas verdes.",
+   "Salta desde el último bloque rodante.",
+   "Salta junto al Hermano Martillo pasando el banderín."
+  ],
+  "The Great Tower of Bowser Land": [
+   "Busca en el techo de arriba a la derecha después de la tirolesa.",
+   "Empuja a los cuatro Peleones fuera de la rueda.",
+   "Completa el aro verde durante la batalla de la torre.",
+   "Trepa al árbol de la campana junto a la meta."
+  ],
+  "Rainbow Run": [
+   "Sube por los dos ladrillos hasta una tubería. Lleva las dos bolas a su lugar.",
+   "Enciende las dos antorchas después de Plessie y completa el mosaico del cielo.",
+   "Completa el aro de monedas verdes.",
+   "Mantente a la derecha mientras montas a Plessie."
+  ],
+  "Super Galaxy": [
+   "Salta por encima de los ladrillos.",
+   "Trepa la columna entre las plataformas giratorias.",
+   "Mira debajo de la caja de teletransporte en las plataformas azules.",
+   "Trepa los paneles azules sobre el banderín."
+  ],
+  "Rolling Ride Run": [
+   "Gira a la derecha en el primer desafío de rodillos.",
+   "Gira el rodillo pequeño cerca del banderín.",
+   "Lleva dos copias por el pasillo lateral hasta el elevador.",
+   "Usa a Rosalina en el camino lateral del final."
+  ],
+  "The Great Goal Pole": [
+   "Sigue los primeros bloques que caen.",
+   "Ve a la izquierda del todo antes de Don Estorbón.",
+   "Toma la ruta alta por las escaleras que se derrumban.",
+   "Mira detrás de Don Estorbón."
+  ],
+  "Super Block Land": [
+   "Extiende los bloques como escaleras para llegar a la caja del desafío.",
+   "Rompe con una bomba el bloque de piedra al inicio de la siguiente zona.",
+   "No uses la caja de teletransporte: sube la torre extensible saltando entre paredes.",
+   "Da un sentón en el bloque gigante del suelo junto al trampolín."
+  ],
+  "Honeycomb Starway": [
+   "Rompe a la derecha para revelar el camino o lanza un bumerán.",
+   "Vence a todos los insectos voladores a mitad del nivel.",
+   "Lanza un bumerán sobre la lava junto a las abejas.",
+   "Alcánzala en el espacio con un bumerán."
+  ],
+  "Gargantuan Grotto": [
+   "Atraviesa el muro de Aglomebloques.",
+   "Rebota como Mega Mario y rompe dos capas de bloques.",
+   "Usa la tubería de salida submarina y recoge las monedas azules como Mega Mario.",
+   "Rompe los bloques gigantes del inicio."
+  ],
+  "Peepa's Fog Bog": [
+   "Da un sentón en la luz junto a la tumba derecha y usa la invencibilidad para rescatar al Capitán Toad.",
+   "Entra en la caja a la derecha de la balsa. Lanza una bola de nieve antes de acercarte.",
+   "Lanza una bola de nieve desde el borde del muelle.",
+   "Elige la ruta derecha junto a los paneles turbo."
+  ],
+  "Cosmic Cannon Cluster": [
+   "Desde la plataforma de interruptores, dispara a la pared agrietada de la derecha.",
+   "Rompe a cañonazos los ladrillos bajo el agua.",
+   "Dispara a los interruptores de la vía para ir hacia la estrella.",
+   "Lleva una caja cañón en la plataforma de interruptores."
+  ],
+  "Captain Toad Takes a Spin": [
+   "Pisa el interruptor y pasa al Electroplano.",
+   "Déjate caer a la cornisa de abajo.",
+   "Vuelve al suelo y rodea el lugar.",
+   "Gira la cámara debajo de la tercera estrella y evita a los dos Electroplanos.",
+   "Usa el último interruptor para abrir el camino pasando al Electroplano."
+  ],
+  "Night Falls on Really Rolling Hills": [
+   "Sigue las ocho monedas verdes por las colinas.",
+   "Mantente arriba en la zona subterránea.",
+   "Sigue la tubería de abajo e ilumina todas las baldosas."
+  ],
+  "Spiky Mount Beanpole": [
+   "Revisa detrás del árbol más alto del inicio.",
+   "Atraviesa con las garras la pared de ladrillos y recoge las monedas azules de la tubería.",
+   "Salta a la nube de la cima."
+  ],
+  "Deep-Black Jungle Drift": [
+   "Sigue las vallas metálicas del inicio.",
+   "Prueba la plataforma invisible en la oscuridad.",
+   "Usa un bloque linterna y salta entre las paredes cerca de la última caja de teletransporte."
+  ],
+  "Trouble in Shadow-Play Alley": [
+   "Lanza un bumerán por encima de la entrada al callejón.",
+   "Revisa a la izquierda de la torre de Goombas que vigila la caja.",
+   "Sube a la cornisa a la derecha de la torre."
+  ],
+  "Back to Hands-On Hall": [
+   "Lanza una pelota o bola de fuego por la tubería del suelo para quitar su púa.",
+   "Completa el aro verde del banderín.",
+   "Toca el gong después del banderín y explora los montones de monedas dentro de la caja."
+  ],
+  "Gigantic Seasick Wreck": [
+   "Completa el aro verde cerca del inicio.",
+   "Revisa la cornisa estrecha junto al Octoomba, a la derecha de la caja de teletransporte del barco.",
+   "Usa un Mega Champiñón al final de los pasillos estrechos."
+  ],
+  "Broken Blue Bully Belt": [
+   "Salta pronto a la plataforma que se hunde.",
+   "Pasa los rodillos entre las plataformas que se hunden.",
+   "No entres en la tubería de la meta: planea hacia la nube oculta."
+  ],
+  "Switch Shock Circus": [
+   "Ve detrás del inicio y entra en la caja. Voltea los cuatro paneles de la pared.",
+   "Recoge las monedas verdes.",
+   "Lanza una pelota o un bumerán desde el borde derecho."
+  ],
+  "Floating Fuzzy Time Mine": [
+   "Trepa la pared cerca del inicio.",
+   "Rompe el ladrillo gigante de la nube.",
+   "Completa el último aro verde."
+  ],
+  "Piranha Creeper Creek after Dark": [
+   "Enciende las ocho antorchas del inicio.",
+   "Conserva una Flor de fuego para las doce luces del centro.",
+   "Enciende las tres últimas junto a la meta."
+  ],
+  "Faster Fort Fire Bros.": [
+   "Derriba la torre de tres Goombas.",
+   "Sube con el Thwomp y corre a la izquierda.",
+   "Da un sentón en el círculo brillante pasando las tuberías de lava."
+  ],
+  "Sprawling Savanna Rabbit Run": [
+   "Acorrala al conejo gigante del inicio.",
+   "Llega a la tubería de nube sobre las escaleras y viaja por ella.",
+   "Lleva a Toad al interruptor junto a las nubes."
+  ],
+  "Shiftier Boo Mansion": [
+   "Al inicio, ve a la izquierda por detrás del fantasma gigante.",
+   "Sube en el sofá pasando el cuadro vacío hasta las nubes.",
+   "Revisa detrás del fantasma grande sobre las plataformas que caen."
+  ],
+  "Pipeline Boom Lagoon": [
+   "Dispara a la pared de piedra submarina con una caja cañón.",
+   "Bucea cerca de los tres bloques con púas.",
+   "Rompe cuatro bloques de profundidad bajo el agua y completa el aro verde."
+  ],
+  "Blast Block Skyway": [
+   "Mira encima del bloque ? al final de la primera sección.",
+   "Sigue las nubes ocultas en el aro verde del banderín.",
+   "Ve por el centro del último tobogán."
+  ],
+  "Towering Sunshine Seaside": [
+   "Enciende cuatro antorchas junto a la torre de Goombas de la izquierda.",
+   "Usa la tubería transparente hasta la nube del centro.",
+   "Despierta a la torre de Goombas dormida del fondo a la derecha."
+  ],
+  "Honeycomb Skyway": [
+   "Lanza un bumerán hacia el bloque cerca del inicio.",
+   "Mira junto a la tubería transparente sobre el panel de lava.",
+   "Lanza un bumerán a la izquierda sobre las últimas baldosas de lava."
+  ],
+  "Spiky Spike Bridge Sneak": [
+   "Cruza el puente a la izquierda del Hermano Fuego y trepa la columna.",
+   "Trepa el pilar que vigila el Hermano Fuego cerca del banderín.",
+   "Cruza los bloques dona junto a la plataforma grande con púas."
+  ],
+  "Boss Blitz": [
+   "Vence al jefe Rocoloco.",
+   "Vence a las dos Serpentezas.",
+   "Vence al Burbufón Jefe."
+  ],
+  "Champion's Road": [
+   "Pasa los bloques explosivos.",
+   "Pasa los Fuzzys y los rodillos que se balancean.",
+   "Completa la carrera de paneles turbo.",
+   "Sube los escalones hasta la meta."
+  ],
+  "Captain Toad's Fiery Finale": [
+   "Sube con la plataforma roja mientras crece la lava.",
+   "Entra en el hueco cuando baje la lava.",
+   "Toca el bloque táctil para subir.",
+   "Cruza el puente que se cae hasta el elevador de arriba.",
+   "Déjate caer por la abertura de la nube.",
+   "Revisa la nube antes de dejarte caer."
+  ],
+  "Mystery House Marathon": [
+   "Vence a tres Koopas.",
+   "Pasa el rodillo columpiándote.",
+   "Usa las dos rocas y tus pies en los tres interruptores.",
+   "Saca fuego del bloque del fondo y enciende cuatro antorchas.",
+   "Trepa el mueble entre los anillos de fantasmas.",
+   "Rompe la caja de abajo a la izquierda del grupo de arriba a la derecha.",
+   "Vence al Goomba grande y a los seis pequeños.",
+   "Lanza una pelota cuesta abajo contra los insectos.",
+   "Rebota en el Ñampolín de más a la derecha.",
+   "Sube con la prensa al segundo piso.",
+   "Pasa patinando a los Don Estorbones.",
+   "Trepa a la derecha por el interruptor y corre a la izquierda.",
+   "Sube rápido por la torre de misiles.",
+   "Sube los escalones explosivos.",
+   "Cruza corriendo cuatro cubos que se hunden.",
+   "Trepa a la caja abierta de la pared giratoria.",
+   "Corre tras el conejo.",
+   "Lanza una pelota al interruptor de arriba a la derecha.",
+   "Sube por el centro de la rueda de madera.",
+   "Empuja a los dos Peleones a la lava.",
+   "Extiende los bloques gigantes como escaleras.",
+   "Corre por el puente estrecho del cielo.",
+   "Sube rebotando en la fila de Pirañas Reptantes.",
+   "Rompe la tapa de roca con una bomba y pisa los tres interruptores.",
+   "Haz que las plantas se coman a los Fuzzys y luego vence a las plantas.",
+   "Sigue la galleta giratoria hacia la derecha.",
+   "Trepa a la izquierda antes de que los misiles destruyan el camino.",
+   "Cruza el puente que se cae pasando a los Spikes.",
+   "Dale un golpe a Bum Bum.",
+   "Salta desde la última nube.",
+   "Recógelo en la última sala, antes de la última estrella."
+  ],
+  "Mystery House Melee": [
+   "Vence a los dos Goombayas.",
+   "Vence a los dos Koopas.",
+   "Vence a los dos Goombas felinos.",
+   "Esquiva los picos y vence a cuatro Picacóndores.",
+   "Salta sobre los dos Hermanos Fuego."
+  ],
+  "Mystery House Mad Dash": [
+   "Sube por los acantilados con los resortes.",
+   "Esquiva a los Hormigoides del camino de arena.",
+   "Corre más que el misil entre las cajas.",
+   "Pasa a los Spikes saltando.",
+   "Mantén el equilibrio en el puente estrecho.",
+   "Corre debajo de las prensas y salta en la salida.",
+   "Encadena los tres columpios.",
+   "Corre entre la multitud de Goombas.",
+   "Esquiva los misiles laterales.",
+   "Sigue corriendo hasta la última estrella."
+  ],
+  "Mystery House Throwdown": [
+   "Lanza cuesta abajo.",
+   "Salta y lanza cuando el lado rojo mire hacia arriba.",
+   "Lanza una pelota al interruptor desde el resorte.",
+   "Apunta al bloque POW.",
+   "Lanza a cada panel."
+  ],
+  "Mystery House Claw Climb": [
+   "Revisa la parte baja de la primera torre.",
+   "Trepa la pared subterránea.",
+   "Calcula la subida cuando aparezcan los bloques.",
+   "Trepa por encima de la lava.",
+   "Llega a la cima de esta torre.",
+   "Rompe los bloques antes de trepar.",
+   "Trepa las dos paredes siguiendo el ritmo.",
+   "Cruza de lado por encima de la lava.",
+   "Activa el bloque POW para despejar la subida.",
+   "Sube rápido por los bloques que se derrumban."
+  ],
+  "Mystery House Brawl": [
+   "Vence a tres Placapums.",
+   "Destruye tres Pokeys de nieve.",
+   "Vence a los dos Flopters.",
+   "Vence a tres Hermanos Bumerán.",
+   "Atrapa a la rana llena de monedas.",
+   "Derriba las tres torres.",
+   "Vence a tres Electroplanos.",
+   "Encuentra a los tres Kameks.",
+   "Vence a las tres Pirañas Reptantes.",
+   "Vence rápido a los tres Hermanos Martillo."
+  ],
+  "Chargin' Chuck Blockade": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Big Galoomba Blockade": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Sprixie House": [
+   "Entra en la casita de este mapa y recoge el sello gratis."
+  ],
+  "Magikoopa Blockade": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "A Banquet with Hisstocrat": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Brolder Blockade": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Fire Bros. Hideout #1": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Chargin' Chuck Blockade Is Back": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Fire Bros. Hideout #2": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Prince Bully Blockade": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Fire Bros. Hideout #3": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Motley Bossblob's Big Battle": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Brolder Blockade Is Back": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Prince Bully Blockade Is Back": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Fire Bros. Hideout #4": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Motley Bossblob's Encore": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Hisstocrat Returns": [
+   "Gana el combate y recoge la estrella antes de entrar en la caja de salida."
+  ],
+  "Character stamps": [
+   "Completa todos los niveles normales con Mario. Revisa los iconos en la lista de niveles para ver cuáles faltan.",
+   "Completa todos los niveles normales con Luigi. Revisa los iconos en la lista de niveles para ver cuáles faltan.",
+   "Completa todos los niveles normales con Peach. Revisa los iconos en la lista de niveles para ver cuáles faltan.",
+   "Completa todos los niveles normales con Toad. Revisa los iconos en la lista de niveles para ver cuáles faltan.",
+   "Completa todos los niveles normales con Rosalina. Revisa los iconos en la lista de niveles para ver cuáles faltan."
+  ],
+  "Fur Step Island": [
+   "Sigue el barco hundido hasta el faro.",
+   "Vuelve después del final y pide a Bowser Jr. que pinte la marca a bordo del barco.",
+   "Persigue a la sombra por la cubierta después de la historia.",
+   "Busca cinco fragmentos en Islote Bigotes. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Scamper Shores": [
+   "Trepa las vallas felinas en la subida al faro.",
+   "Persigue a la sombra por la playa. Corta camino por la arena.",
+   "Lleva la llave por la orilla hasta la jaula cerrada. No dejes que se moje.",
+   "Busca cinco fragmentos en Acantilados Afilauñas. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Pounce Bounce Isle": [
+   "Sube por los trampolines hacia el faro.",
+   "Activa el reloj y encadena los saltos en los resortes.",
+   "Baja la llave por los trampolines sin caer al agua.",
+   "Busca cinco fragmentos en Ruinas Saltarinas. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Fort Flaptrap": [
+   "Voltea los paneles debajo de los Peleones para tirarlos.",
+   "Activa el interruptor de monedas azules y sigue los paneles que cambian.",
+   "Vence a los Kameks por los paneles giratorios.",
+   "Busca cinco fragmentos en Bastión Peleón. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Slipskate Slope": [
+   "Toma un patín para bajar la pendiente hasta el faro.",
+   "Usa el patín para recoger cada fila de monedas azules antes de que desaparezca.",
+   "Lleva la llave de vuelta por la cuesta helada hasta la jaula.",
+   "Busca cinco fragmentos en Descenso Deslizante. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Clawswipe Colosseum": [
+   "Entra en la arena por la abertura cerca del agua. Pisa a Bum Bum.",
+   "Encuentra a la verdadera Pum Pum por su arma rosa.",
+   "Vuelve a la arena para otra pelea con Bum Bum.",
+   "Busca cinco fragmentos en Coliseo Minino. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Trickity Tower": [
+   "Da un sentón para revelar la ruta oculta sobre el sol inicial.",
+   "Sigue cada fila de monedas azules por el camino invisible.",
+   "Activa el reloj y mira las sombras de los enemigos para ver el camino.",
+   "Busca cinco fragmentos en Torre Invisible. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Crisp Climb Castle": [
+   "Usa una caja de hélice para subir las torres giratorias.",
+   "Calcula los impulsos de la hélice para llegar a cada cornisa nevada.",
+   "Sigue a la sombra que se mueve por el hielo.",
+   "Busca cinco fragmentos en Fuerte Gelicóptero. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Risky Whisker Island": [
+   "Atrapa a la sombra antes de que se caiga el suelo.",
+   "Usa la planta en maceta para comerte a los Fuzzys.",
+   "Rodea rápido la pared por detrás sobre los bloques que caen.",
+   "Busca cinco fragmentos en Isla Ronrorriesgo. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Pipe Path Tower": [
+   "Sigue la red de tuberías hasta el faro.",
+   "Entra en los tubos en el orden en que se iluminan las monedas azules.",
+   "Lleva la llave por fuera de las tuberías hasta el candado.",
+   "Busca cinco fragmentos en Torre Tuberíntica. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Roiling Roller Isle": [
+   "Cruza los bloques giratorios y quita las bombas del camino.",
+   "Activa el reloj y corre siguiendo las caras que giran.",
+   "Lleva la llave por los bordes firmes mientras giran las plataformas.",
+   "Busca cinco fragmentos en Escollo de las Siete Vidas. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Mount Magmeow": [
+   "Tira al Príncipe Peleón por la tubería y patéalo cuando sea pequeño.",
+   "Vuelve y usa los rieles hasta la cima.",
+   "Cambia de dirección en los rieles para ganarle al reloj.",
+   "Busca cinco fragmentos en Monte Magmarramiau. Revisa los lados de la ruta y debajo de las plataformas.",
+   "Durante una tormenta, párate frente a los bloques con la marca de Bowser. Esquiva cuando llegue el fuego."
+  ],
+  "Lakeside": [
+   "Gira la rueda felina entre Ruinas Saltarinas y Bastión Peleón.",
+   "Con Plessie, corta el paso al conejo junto a la orilla.",
+   "Empieza en el túnel de la cascada y bucea por la puerta.",
+   "Mira junto a la campana de la orilla y lleva el gatito con su mamá.",
+   "Después del final, rebota en los hongos de la isla hasta la ruta del cielo.",
+   "Después del final, revisa la entrada de Acantilados Afilauñas.",
+   "Recoge la cadena de medallas con Plessie sin detenerte.",
+   "Vuelve después de la historia por una segunda ruta de medallas."
+  ],
+  "Ruins": [
+   "Intercepta con Plessie al conejo sobre el hielo.",
+   "Quédate en el témpano hasta que pase debajo del sol.",
+   "Cruza la puerta con reloj y deslízate por el camino colgante.",
+   "Trepa al árbol hasta el cañón de nube y atraviesa los bloques.",
+   "Da un sentón en el interruptor del hielo y vence a los enemigos.",
+   "Atrae una llamarada cerca de la campana de los Restos para revelar la subida.",
+   "Empieza en la puerta del agua y combina buceo con saltos.",
+   "Da un sentón en el interruptor cerca de la llegada a Descenso Deslizante.",
+   "Lleva tres gatitos calicó con su mamá en los Restos.",
+   "Después de la historia, persigue al conejo en mar abierto.",
+   "Después de la historia, revisa debajo de Descenso Deslizante.",
+   "Después del final, busca al Toad perdido en las islas de afuera.",
+   "Después de la historia, haz la ruta de medallas de los Restos."
+  ],
+  "Wasteland": [
+   "Da un sentón en el interruptor cerca de la campana del Páramo y gana la pelea.",
+   "Gira la rueda de la islita junto a Isla Ronrorriesgo y sube rápido.",
+   "Trepa la compuerta usando los bloques salientes.",
+   "Activa el interruptor de la cascada y trepa rápido.",
+   "Revisa el mirador sobre la cascada.",
+   "Llega a la arena con Plessie por el hueco entre el lodo.",
+   "Busca el paso de agua estrecho hacia la isla del cañón de nube.",
+   "Lleva cinco gatitos calicó a la campana del Páramo.",
+   "Con Plessie, corta por dentro cuando gire el conejo.",
+   "Da un salto alto con Plessie para llegar a la isla rodeada de lodo.",
+   "Activa la puerta con reloj y ve por el centro del camino estrecho.",
+   "Busca una plataforma flotante que rodea el Monte Magmarramiau.",
+   "Vuelve después de la historia y ayuda al Toad perseguido.",
+   "Después del final, completa la cadena de medallas del Páramo."
+  ],
+  "Lucky Isle": [
+   "Después del final, busca la isla dorada durante una tormenta. Llega con Plessie a su rampa antes de que Bowser se retire.",
+   "Después del final, busca la isla dorada durante una tormenta. Llega con Plessie a su rampa antes de que Bowser se retire.",
+   "Después del final, busca la isla dorada durante una tormenta. Llega con Plessie a su rampa antes de que Bowser se retire.",
+   "Después del final, busca la isla dorada durante una tormenta. Llega con Plessie a su rampa antes de que Bowser se retire.",
+   "Después del final, busca la isla dorada durante una tormenta. Llega con Plessie a su rampa antes de que Bowser se retire."
+  ]
+ }
+}

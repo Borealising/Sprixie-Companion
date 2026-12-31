@@ -20,7 +20,16 @@ struct Reader {
     return owner && ptr(h, owner + 0x20) == f && read<int>(h, arr) == 155 &&
            ptr(h, arr + 8) && ptr(h, f + 0xd8);
   }
+  // The game keeps its language ID here. It is 15 until the language is known.
+  static int language(const Host &h) {
+    int id = -1;
+    if (!h.read_memory(h.userdata, h.main_base + 0x140bde8, &id, 4) || id < 0 ||
+        id >= int(size(languages)))
+      return 0;
+    return languages[id];
+  }
   void sample(const Host &h, Model &m) {
+    m.lang = language(h);
     m.linked = false;
     m.live = {9, 9};
     m.inStage = false;

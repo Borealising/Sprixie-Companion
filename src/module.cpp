@@ -22,6 +22,14 @@ struct Note {
   const char *name;
   const char *hint;
 };
+// A translation table, sorted by the English text.
+struct Text {
+  const char *en, *text;
+};
+struct Table {
+  const Text *rows;
+  int count;
+};
 #include "art.h"
 #include "data.h"
 constexpr U title = 0x010028600ebda000;
@@ -34,9 +42,24 @@ const char *gear[] = {"Small",       "Mushroom",        "Super Bell",
                       "Lucky Bell",  "Invincible Leaf", "Mega",
                       "Auto",        "White Cat",       "Giga Cat",
                       "Empty"};
+const char *tabs[] = {"Worlds", "Cat Shines", "Items", "Live"};
+const Text *find(int lang, const char *en) {
+  auto &t = tables[lang];
+  auto end = t.rows + t.count;
+  auto it = lower_bound(t.rows, end, en, [](const Text &a, const char *b) {
+    return strcmp(a.en, b) < 0;
+  });
+  return it != end && !strcmp(it->en, en) ? it : nullptr;
+}
+// Returns Latin-1. Untranslated text, or language 0, stays in English.
+const char *translate(int lang, const char *en) {
+  auto row = find(lang, en);
+  return row ? row->text : en;
+}
 string num(int n) { return to_string(n); }
 string tally(int a, int b) { return num(a) + " / " + num(b); }
 struct Model {
+  int lang = 0; // index in tables, 0 is English
   int page = 0, w = 0, c = 0, offset = 0, focus = -1, current = -1;
   array<int, 2> live{9, 9};
   int pin = -1;
@@ -160,8 +183,13 @@ constexpr Color ink = 0x263455, white = 0xffffff, gold = 0xffd348,
                 red = 0xe11608, green = 0x049864, blue = 0x2169ac;
 struct Canvas {
   Pixels a = Pixels(W * H);
-  vector<unsigned char> font = vector<unsigned char>(1280 * 576);
+  vector<unsigned char> font = vector<unsigned char>(1280 * 1344);
   Art art;
+  int lang = 0;
+  const char *tr(const char *en) const { return translate(lang, en); }
+  string world(int w) const {
+    return w < 6 ? tr("World ") + string(worlds[w]) : tr(worlds[w]);
+  }
   Canvas() {
     uLongf n = font.size();
     uncompress(font.data(), &n, letters, sizeof letters);
@@ -204,7 +232,7 @@ struct Canvas {
   int len(string s) {
     int l = 0;
     for (unsigned char c : s)
-      if (c >= 32 && c < 128)
+      if (c >= 32)
         l += ::advance[c - 32];
     return l;
   }
@@ -217,7 +245,7 @@ struct Canvas {
     double at = x - (center ? l * z / 2 : 0);
     int top = y - round(z * 44);
     for (unsigned char c : s) {
-      if (c < 32 || c >= 128)
+      if (c < 32)
         continue;
       int id = c - 32;
       for (int j = 0; j < 96 * z; j++)
@@ -227,6 +255,27 @@ struct Canvas {
                    int(i / z)]);
       at += ::advance[id] * z;
     }
+  }
+  static size_t middle(const string &s) {
+    size_t best = string::npos;
+    for (size_t p = s.find(' '); p != string::npos; p = s.find(' ', p + 1))
+      if (best == string::npos || abs(int(s.size() - 2 * p)) <
+                                      abs(int(s.size() - 2 * best)))
+        best = p;
+    return best;
+  }
+  // Translated names can be longer. Use two smaller lines when one line would
+  // shrink too much. English always keeps its single line.
+  void fit(int x, int y, string s, int px, int small, Color color, int maxw,
+           bool center = true, int up = 0) {
+    size_t p = middle(s);
+    if (!lang || len(s) * px * 78 / 100 <= maxw * 64 || p == string::npos) {
+      text(x, y, s, px, color, maxw, center);
+      return;
+    }
+    y -= up;
+    text(x, y - small / 2, s.substr(0, p), small, color, maxw, center);
+    text(x, y + small / 2, s.substr(p + 1), small, color, maxw, center);
   }
   void icon(int x, int y, int r, int kind) {
     if (kind == 0 && !art.star.empty()) {
@@ -274,6 +323,15 @@ struct Canvas {
       box(x + side * r / 5 - 3, y - r / 4, 6, r / 2, 3, ink);
   }
   void heading(int x, string label, int limit, int mid = 77) {
+    size_t p = middle(label);
+    if (lang && p != string::npos && len(label) * 55 > limit * 64) {
+      display(x, label.substr(0, p), limit, mid - 28, .46);
+      display(x, label.substr(p + 1), limit, mid + 23, .46);
+    } else
+      display(x, label, limit, mid);
+  }
+  void display(int x, string label, int limit, int mid, double most = .79) {
+    int px = most < .79 ? 46 : 64;
     vector<pair<int, int>> bounds;
     int width = 0;
     for (unsigned char ch : label) {
@@ -282,8 +340,8 @@ struct Canvas {
         bounds.emplace_back(0, 37);
         continue;
       }
-      if (ch >= 128 || art.display[ch].empty()) {
-        text(x, mid, label, 64, white, limit, false);
+      if (art.display[ch].empty()) {
+        text(x, mid, label, px, white, limit, false);
         return;
       }
       int l = 97, r = 0;
@@ -293,13 +351,13 @@ struct Canvas {
           r = max(r, j % 97 + 1);
         }
       if (r <= l) {
-        text(x, mid, label, 64, white, limit, false);
+        text(x, mid, label, px, white, limit, false);
         return;
       }
       bounds.emplace_back(l, r);
       width += r - l + 6;
     }
-    double scale = min(.79, double(limit) / max(width, 1));
+    double scale = min(most, double(limit) / max(width, 1));
     double at = x;
     for (size_t i = 0; i < label.size(); i++) {
       auto [l, r] = bounds[i];
@@ -365,12 +423,12 @@ struct Canvas {
     }
     box(x - 73, y - 35, 146, 70, 29, bg);
     if (art.stage[2].empty()) {
-      string world = worlds[course.world];
-      if (world.size() + mark.size() > 6) {
+      string world = tr(worlds[course.world]), name = tr(course.mark);
+      if (world.size() + name.size() > 6) {
         text(x, y - 14, world + "-", 28, white, 132);
-        text(x, y + 14, mark, 29, white, 132);
+        text(x, y + 14, name, 29, white, 132);
       } else
-        text(x, y, world + "-" + mark, 38, white, 132);
+        text(x, y, world + "-" + name, 38, white, 132);
       return;
     }
     constexpr int worldGlyph[] = {13, 14, 15, 16, 17, 18, 7, 22, 2, 3, 5, 6};
@@ -418,18 +476,18 @@ struct Canvas {
       box(x, y, 1, H - y, 0, cream);
     }
     if (t) {
-      text(58, 62, "WORLD", 43, gold, 169, false);
+      text(58, 62, tr("WORLD"), 43, gold, 169, false);
       badge(*t, 304, 62, ink);
     } else
-      text(58, 62, "SPRIXIE KINGDOM", 43, gold, 490, false);
+      text(58, 62, tr("SPRIXIE KINGDOM"), 43, gold, 560, false);
     // The heading renderer is also used by the other pages.
-    heading(54, t ? t->name : "World map", 800, 151);
+    heading(54, t ? tr(t->name) : tr("World map"), 800, 151);
     box(903, 63, 286, 93, 46, gold);
-    text(1046, 109, t ? "Checklist  >" : "Worlds  >", 44, ink, 256);
+    text(1046, 109, t ? tr("Checklist  >") : tr("Worlds  >"), 44, ink, 256);
     if (t) {
       int total = m.count(t->first, t->count), start = (k - t->first) / 5 * 5;
       int n = m.slots();
-      text(60, 217, tally(total, t->count) + " collected", 36, white, 500,
+      text(60, 217, tally(total, t->count) + tr(" collected"), 36, white, 500,
            false);
       if (t->count > 5) {
         text(1098, 218, tally(start / 5 + 1, (t->count + 4) / 5), 35, white);
@@ -460,16 +518,16 @@ struct Canvas {
       }
       box(39, 458, 1162, 239, 49, 0xeee5c8);
       box(39, 450, 1162, 239, 49, white);
-      text(620, 502, notes[k].name, 51, tones[w], 1010);
+      text(620, 502, tr(notes[k].name), 51, tones[w], 1010);
       if (m.revealed)
-        wrap(notes[k].hint, 595, 40, 1060);
+        wrap(tr(notes[k].hint), 595, 40, 1060);
       else {
         text(620, 572,
-             total == t->count ? "All collected!"
-             : m.got(k)        ? "Collected"
-                               : "Still to find",
+             total == t->count ? tr("All collected!")
+             : m.got(k)        ? tr("Collected")
+                               : tr("Still to find"),
              41, ink);
-        text(620, 635, "Tap to reveal the hint", 35, blue);
+        text(620, 635, tr("Tap to reveal the hint"), 35, blue);
       }
     } else {
       for (int i : {0, 1}) {
@@ -480,9 +538,10 @@ struct Canvas {
              330);
       }
       text(620, 552,
-           m.linked ? "Ready for the next course" : "Waiting for 3D World", 57,
-           ink);
-      text(620, 628, "Stay on Live to follow your course automatically.", 40,
+           m.linked ? tr("Ready for the next course")
+                    : tr("Waiting for 3D World"),
+           57, ink, 1090);
+      text(620, 628, tr("Stay on Live to follow your course automatically."), 40,
            blue, 1090);
     }
     for (int i : {0, 1}) {
@@ -497,10 +556,10 @@ struct Canvas {
         text(x + 90, 817,
              id == 12  ? "-"
              : id == 9 ? "?"
-                       : string(1, gear[id][0]),
+                       : string(1, tr(gear[id])[0]),
              62, blue);
-      text(x + 178, 780, i ? "RESERVE" : "CURRENT", 32, 0x695d47, 309, false);
-      text(x + 178, 846, id == 9 ? "Waiting" : gear[id], 51, ink, 310, false);
+      text(x + 178, 780, i ? tr("RESERVE") : tr("CURRENT"), 32, 0x695d47, 309, false);
+      text(x + 178, 846, id == 9 ? tr("Waiting") : tr(gear[id]), 51, ink, 310, false);
       text(x + 516, 818, ">", 60, ink);
     }
   }
@@ -512,6 +571,7 @@ struct Canvas {
   }
   void paint(const Model &m, const Host *host = nullptr) {
     art.init(host);
+    lang = m.lang;
     auto &c = courses[m.c];
     int p = m.page;
     bool lake = p == 1 || ((p == 3 || p == 4) && m.w >= 12);
@@ -557,12 +617,12 @@ struct Canvas {
         box(39, 32, 110, 86, 37, white);
         text(94, 76, "<", 77, ink);
       }
-      string title = p == 0   ? "Sprixie Kingdom"
-                     : p == 1 ? "Lake Lapcat"
-                     : p == 2 ? string("World ") + worlds[m.w]
-                     : p == 5 ? "Power-ups"
+      string title = p == 0   ? tr("Sprixie Kingdom")
+                     : p == 1 ? tr("Lake Lapcat")
+                     : p == 2 ? tr("World ") + string(tr(worlds[m.w]))
+                     : p == 5 ? tr("Power-ups")
 
-                              : c.name;
+                              : tr(c.name);
       bool marked = (p == 3 || p == 4) && *c.mark;
       if (marked)
         badge(c, 245, 77, ink);
@@ -617,7 +677,7 @@ struct Canvas {
                      x, y - 47, 88);
           }
           card(x - 118, y + 8, 236, 86, n == b ? gold : white, 41);
-          text(x, y + 39, i < 6 ? string("World ") + worlds[i] : worlds[i], 42,
+          text(x, y + 39, world(i), 42,
                ink, 212);
           box(x - 82, y + 68, 164, 12, 6, 0xdce6ed);
           box(x - 82, y + 68, n * 164 / b, 12, 6, green);
@@ -628,7 +688,7 @@ struct Canvas {
           if (t.world >= 12) {
             int x = 172 + i % 4 * 298, y = 253 + i / 4 * 193;
             card(x - 138, y - 83, 276, 170, i >= 12 ? 0xffefbc : white);
-            text(x, y - 41, t.name, 36, ink, 251);
+            fit(x, y - 41, tr(t.name), 36, 27, ink, 251);
             icon(x - 71, y + 27, 38, 2);
             text(x + 38, y + 25, tally(m.count(t.first, t.count), t.count), 45,
                  ink);
@@ -650,7 +710,7 @@ struct Canvas {
                   n == t.count ? green
                   : playing    ? red
                                : blue);
-            text(x + 175, y + 30, t.name, 38, ink, 382, false);
+            fit(x + 175, y + 30, tr(t.name), 38, 25, ink, 382, false, 4);
             if (t.count <= 6) {
               for (int j = 0; j < t.count; j++) {
                 int xx = x + 192 + j * 42;
@@ -687,31 +747,33 @@ struct Canvas {
               dot(104 + l, y + 71 - l, 5, white);
           }
           icon(220, y + 59, 43, lake ? 2 : k - c.first >= c.stars ? 1 : 0);
-          text(299, y + 58, notes[k].name, 49, ink, 653, false);
-          text(1080, y + 57, m.found[k] ? "Live  >" : "Hint  >", 38,
+          fit(299, y + 58, tr(notes[k].name), 49, 40, ink, 653, false);
+          text(1080, y + 57, m.found[k] ? tr("Live  >") : tr("Hint  >"), 38,
                m.found[k] ? green : blue, 180);
         }
         if (c.count > 5) {
           for (int i = 0; i < 2; i++) {
             card(74 + i * 785, 848, 308, 81, gold);
-            text(228 + i * 785, 889, i ? "Next  >" : "<  Prev", 41, ink);
+            text(228 + i * 785, 889, i ? tr("Next  >") : tr("<  Prev"), 41, ink,
+                 280);
           }
           text(620, 889, tally(m.offset / 5 + 1, (c.count + 4) / 5), 47, ink);
         } else {
           card(152, 848, 936, 81);
-          text(620, 889, "Tap a circle to mark it or a name for a hint", 39,
-               ink);
+          text(620, 889, tr("Tap a circle to mark it or a name for a hint"),
+               39, ink, 890);
         }
       }
       if (p == 4) {
         card(60, 210, 1120, 600);
         icon(620, 298, 66, lake ? 2 : m.focus - c.first >= c.stars ? 1 : 0);
-        text(620, 416, notes[m.focus].name, 60, blue, 970);
-        wrap(notes[m.focus].hint, 598, 46, 957);
+        text(620, 416, tr(notes[m.focus].name), 60, blue, 970);
+        wrap(tr(notes[m.focus].hint), 598, 46, 957);
         if (c.count > 1) {
           for (int i : {0, 1}) {
             card(45 + 815 * i, 831, 335, 91, gold, 44);
-            text(212 + 815 * i, 875, i ? "Next  >" : "<  Previous", 42, ink);
+            text(212 + 815 * i, 875, i ? tr("Next  >") : tr("<  Previous"), 42,
+                 ink, 305);
           }
           card(453, 831, 334, 91, white, 44);
           text(620, 875, tally(m.focus - c.first + 1, c.count), 43, ink);
@@ -724,7 +786,7 @@ struct Canvas {
           Color accent = i ? red : blue;
           card(x - 275, 205, 550, 678, white, 65);
           box(x - 249, 231, 498, 110, 53, accent);
-          text(x, 285, i ? "Reserve" : "Current", 63, white);
+          text(x, 285, i ? tr("Reserve") : tr("Current"), 63, white);
           dot(x, 510, 153, i ? 0xffedd9 : 0xd7f3ff);
           dot(x, 510, 136, i ? 0xfff7e9 : 0xf1fbff);
           if (id >= 1 && id <= 7 && !art.items[id].empty())
@@ -735,20 +797,20 @@ struct Canvas {
             text(x, 510,
                  id == 9    ? "?"
                  : id == 12 ? "-"
-                            : gear[id],
+                            : tr(gear[id]),
                  81, accent, 237);
-          text(x, 711, id == 9 ? "Waiting" : gear[id], 56, ink, 488);
+          text(x, 711, id == 9 ? tr("Waiting") : tr(gear[id]), 56, ink, 488);
           if (ready) {
             box(x - 206, 764, 412, 91, 45, red);
             if (!art.up.empty())
               sprite(art.up, x - 143, 809, 66);
-            text(x + 25, 809, "Tap to use", 49, white, 280);
+            text(x + 25, 809, tr("Tap to use"), 49, white, 280);
           } else
             text(x, 809,
-                 id == 9    ? "Enter a course"
-                 : !i       ? (m.inStage ? "Player 1" : "World map")
-                 : id == 12 ? "No spare item"
-                            : "Use in a course",
+                 id == 9    ? tr("Enter a course")
+                 : !i       ? (m.inStage ? tr("Player 1") : tr("World map"))
+                 : id == 12 ? tr("No spare item")
+                            : tr("Use in a course"),
                  39, 0x697687);
         }
       }
@@ -756,7 +818,6 @@ struct Canvas {
     box(0, 953, W, 127, 0, white);
     int sel = p == 5 ? 2 : p == 6 ? 3 : lake ? 1 : 0;
     for (int i = 0; i < 4; i++) {
-      const char *labels[] = {"Worlds", "Cat Shines", "Items", "Live"};
       int x = i * 310 + 155;
       box(x - 147, 966, 294, 101, 50, i == sel ? red : 0xe9eef3);
       if (i == 0)
@@ -775,7 +836,7 @@ struct Canvas {
         else
           sprite(art.face, x - 96, 1016, 80);
       }
-      text(x + 37, 1017, labels[i], 46, i == sel ? white : ink, 184);
+      text(x + 37, 1017, tr(tabs[i]), 46, i == sel ? white : ink, 184);
     }
     if (m.linked)
       dot(1206, 989, 11, 0x48e68e);
@@ -812,7 +873,7 @@ void sample(void *p, const Host *h) {
       s.m.manual[i] = h->get_i64(h->userdata, keys[i], 0) > 0;
   s.reader.sample(*h, s.m);
   s.m.follow(old.current);
-  s.dirty |= old.live != s.m.live || old.inStage != s.m.inStage ||
+  s.dirty |= old.lang != s.m.lang || old.live != s.m.live || old.inStage != s.m.inStage ||
              old.manual != s.m.manual || old.found != s.m.found ||
              old.linked != s.m.linked || old.current != s.m.current;
 }
@@ -983,5 +1044,37 @@ int main() {
       assert(m.act("back", 0));
     }
   }
+  // Translations: every table is sorted and complete, and the unknown ID is
+  // English.
+  for (int l = 1; l < int(size(tables)); l++) {
+    for (int i = 1; i < tables[l].count; i++)
+      assert(strcmp(tables[l].rows[i - 1].en, tables[l].rows[i].en) < 0);
+    for (auto &n : notes)
+      assert(find(l, n.name) && (!*n.hint || find(l, n.hint)));
+    for (auto &c : courses)
+      assert(find(l, c.name));
+  }
+  Host host{};
+  static int id;
+  host.read_memory = [](void *, U, void *out, size_t n) -> EdenDsmodBool {
+    memcpy(out, &id, n);
+    return true;
+  };
+  for (id = -1; id < 17; id++)
+    assert(Reader::language(host) == (id == 5 || id == 14 ? 1 : 0));
+  assert(!strcmp(translate(0, "Mushroom"), "Mushroom"));
+  assert(!strcmp(translate(1, "Mushroom"), "Champi\361\363n"));
+  m = Model{};
+  m.lang = 1;
+  save("es-map");
+  m.act("world", 0);
+  save("es-courses");
+  m.act("tab", 1);
+  save("es-lake");
+  m.linked = m.inStage = true;
+  m.live = {2, 2};
+  m.current = 0;
+  m.act("tab", 3);
+  save("es-live");
 }
 #endif

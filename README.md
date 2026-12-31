@@ -49,6 +49,12 @@ SHA-256 for 0.3.1 is `9f34cbeb248a52da86cc05197b9837056aaee698067f829cfe3cbd29e6
 
 Tested on an AYN Thor with Peanuts Native 0.2.3 in World 1 and Super Bell Hill, including a Super Bell drop. Other forms, later courses and multiplayer have limited or no hardware coverage. The two-slot display is for 3D World only. Brief loading transitions may show the map loadout. The map is a navigation menu, not a live position display.
 
+## Languages
+
+Sprixie follows the language the game is running in. Spanish (Latin America and Spain) is included; every other language shows English.
+
+To add one, copy lang/es.json, translate the values and set game_languages to the game's codes (EuFr, UsFr, EuDe, EuIt, EuNl, EuPt...). The build stops if a string is missing. Text is limited to Latin-1, and the game's display lettering only has the Spanish accents composed so far (accents() in src/art.h).
+
 ## Build
 
 Use Python 3.11 or later with Pillow, a host C++17 compiler with zlib and Android NDK 28.2.13676358. Point DSMOD_HEADERS at the [Peanuts Native module headers](https://github.com/igawa6/peanuts-native/tree/cd676cc6d68d/engine/peanuts/rt/mods) containing dsmod_module_abi.h and dsmod_module_extensions.h.
