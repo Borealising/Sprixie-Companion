@@ -2,7 +2,7 @@
 // worker.
 using Pixels = std::vector<uint32_t>;
 struct Art {
-  Pixels display[128], stage[66];
+  Pixels display[256], stage[66];
   Pixels items[13], stamp, paper, star, shine, paw, flag, digits[10], face, up;
   bool tried = false;
   static uint32_t word(const std::vector<uint8_t> &b, size_t i) {
@@ -161,11 +161,91 @@ struct Art {
                     x + (side - w) / 2] = pixel(x, y);
     }
   }
+  // The display sheet only maps unaccented letters here. Compose the accented
+  // ones (Latin-1) from the same tiles, in memory.
+  void accents() {
+    constexpr int TW = 97, TH = 123;
+    struct Mix {
+      unsigned char out, base;
+      char mark;
+    };
+    const Mix list[] = {{0xe1, 'a', 'a'}, {0xe9, 'e', 'a'}, {0xed, 'i', 'a'},
+                        {0xf3, 'o', 'a'}, {0xfa, 'u', 'a'}, {0xf1, 'n', 't'},
+                        {0xc1, 'A', 'a'}, {0xc9, 'E', 'a'}, {0xcd, 'I', 'a'},
+                        {0xd3, 'O', 'a'}, {0xda, 'U', 'a'}, {0xd1, 'N', 't'},
+                        {0xa1, '!', 'f'}};
+    for (auto &q : list) {
+      auto &src = display[q.base];
+      if (src.size() != size_t(TW * TH))
+        continue;
+      auto ink = [&](int y) {
+        for (int x = 0; x < TW; x++)
+          if (src[y * TW + x] > 32)
+            return true;
+        return false;
+      };
+      int top = 0, end = TH - 1;
+      while (top < end && !ink(top))
+        top++;
+      while (end > top && !ink(end))
+        end--;
+      Pixels t(TW * TH, 0);
+      if (q.mark == 'f') {
+        for (int y = top; y <= end; y++)
+          for (int x = 0; x < TW; x++)
+            t[(end - (y - top)) * TW + x] = src[y * TW + (TW - 1 - x)];
+        display[q.out] = t;
+        continue;
+      }
+      if (q.base == 'i') { // drop the dot
+        int y = top;
+        while (y < end && ink(y))
+          y++;
+        while (y < end && !ink(y))
+          y++;
+        if (y < end)
+          top = y;
+      }
+      int l = TW, r = 0;
+      for (int y = top; y <= end; y++)
+        for (int x = 0; x < TW; x++)
+          if (src[y * TW + x] > 32) {
+            l = std::min(l, x);
+            r = std::max(r, x);
+          }
+      // Capitals almost fill the tile: squeeze them down to leave room.
+      constexpr int room = 27;
+      int from = std::max(top, room), h = end - from + 1, was = end - top + 1;
+      if (h < 8)
+        continue;
+      for (int y = 0; y < h; y++)
+        for (int x = 0; x < TW; x++)
+          t[(from + y) * TW + x] = src[(top + y * was / h) * TW + x];
+      double cx = (l + r) / 2., base = from - 15;
+      auto blot = [&](double x0, double y0, double rad) {
+        for (int y = 0; y < TH; y++)
+          for (int x = 0; x < TW; x++) {
+            double d = std::sqrt((x - x0) * (x - x0) + (y - y0) * (y - y0));
+            double v = std::min(1., std::max(0., rad + .5 - d));
+            t[y * TW + x] = std::max<uint32_t>(t[y * TW + x], v * 255);
+          }
+      };
+      for (int i = 0; i <= 12; i++) {
+        double u = i / 12. * 2 - 1;
+        if (q.mark == 'a')
+          blot(cx + 9 * u, base - 5 * u, 6.5);
+        else
+          blot(cx + 18 * u, base + 4 * std::sin(u * 3.1416), 5.5);
+      }
+      display[q.out] = t;
+    }
+  }
   void init(const Host *h) {
     if (!h || !h->read_romfs || tried)
       return;
     tried = true;
     load(*h, "LocalizedData/UsEn/LayoutData/FontData.szs", 943937);
+    accents();
     load(*h, "LayoutData/MapMenu.szs", 957722);
     load(*h, "LayoutData/ListClearStar.szs", 21598);
     load(*h, "LayoutData/ButtonItemStockParts.szs", 318359);

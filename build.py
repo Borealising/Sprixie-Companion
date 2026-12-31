@@ -14,8 +14,8 @@ bid = "635FE25C7CB69847F41B49F19CD9AA8942BF1B500000000000000000"
 bid = bid.ljust(64, "0")
 version = sys.argv[1] if len(sys.argv) > 1 else "0.3.1"
 sdk = os.environ.get("DSMOD_HEADERS", "../sdk")
-courses = json.load(open("courses.json"))
-hints = json.load(open("hints.json"))
+courses = json.load(open("courses.json", encoding="utf-8"))
+hints = json.load(open("hints.json", encoding="utf-8"))
 # Stage markers are independent of save records and checklist positions.
 for world, last in zip(courses[:12], [5,5,7,5,7,7,7,7,9,7,12,0], strict=True):
     marks = [c[4] for c in world]
@@ -51,14 +51,22 @@ def quote(s):
     )
 
 
+def quote_latin(s):
+    """Translations use the Latin-1 half of the font atlas."""
+    return "".join(
+        c if ord(c) < 128 else f"\\{ord(c):03o}"
+        for c in json.dumps(s.replace("’", "'"), ensure_ascii=False)
+    )
+
+
 print(f'constexpr char build[]="{bid}";', file=f)
 font = ImageFont.truetype("fonts/Baloo2.ttf", 64)
 font.set_variation_by_axes([800])
-atlas = Image.new("L", (16 * 80, 6 * 96))
+atlas = Image.new("L", (16 * 80, 14 * 96))
 draw = ImageDraw.Draw(atlas)
 width = []
-for i in range(96):
-    ch = chr(32 + i)
+for i in range(224):
+    ch = " " if 95 <= i < 128 else chr(32 + i)
     width.append(round(font.getlength(ch)))
     draw.text(
         (i % 16 * 80 + 3, i // 16 * 96 + 66), ch, font=font, fill=255, anchor="ls"
@@ -300,6 +308,52 @@ print(
     + "};\nconstexpr const char* keys[]={"
     + ",".join(keys)
     + "};",
+    file=f,
+)
+# Translations are looked up by their English text. Every string the module can
+# draw must be present, so a stale file stops the build.
+import re
+
+source = Path("src/module.cpp").read_text(encoding="utf-8")
+drawn = set(re.findall(r'\btr\("([^"]+)"\)', source))
+for table in ("worlds", "gear", "tabs"):
+    body = re.search(r"char \*" + table + r"\[\] = \{(.*?)\};", source, re.S)[1]
+    drawn |= {s for s in re.findall(r'"([^"]+)"', body) if not s.isdecimal()}
+drawn |= {c[4] for w in courses[:12] for c in w if len(c[4]) > 2}
+# Language IDs in the order used by game version 1.2.2.
+game_languages = "JpJa UsEn EuFr EuDe EuIt EuEs CNzh KRko EuNl EuPt EuRu TWzh EuEn UsFr UsEs".split()
+selected = [0] * len(game_languages)
+tables = []
+for path in sorted(Path("lang").glob("*.json")):
+    lang = json.load(open(path, encoding="utf-8"))
+    assert drawn <= set(lang["interface"]), drawn - set(lang["interface"])
+    pairs = dict(lang["interface"])
+    for w in courses:
+        for c in w:
+            pairs[c[0]] = lang["courses"][c[0]]
+    for wi, w in enumerate(courses):
+        for c in w:
+            rows = c[4] if wi >= 12 else []
+            for row in rows:
+                pairs[row] = lang["objectives"][row]
+    pairs.update(lang["objectives"])
+    for name, guide in hints.items():
+        for en, text in zip(guide, lang["hints"][name], strict=True):
+            assert pairs.setdefault(en, text) == text, en
+    pairs = {json.loads(quote(k)): v for k, v in pairs.items()}
+    tables.append(f"text_{path.stem}")
+    print(
+        f"constexpr Text {tables[-1]}[]={{"
+        + ",".join("{" + quote(k) + "," + quote_latin(pairs[k]) + "}" for k in sorted(pairs))
+        + "};",
+        file=f,
+    )
+    for code in lang["game_languages"]:
+        selected[game_languages.index(code)] = len(tables)
+print(
+    "constexpr Table tables[]={{nullptr,0},"
+    + ",".join(f"{{{t},int(size({t}))}}" for t in tables)
+    + "};\nconstexpr int languages[]={" + ",".join(map(str, selected)) + "};",
     file=f,
 )
 f.close()
